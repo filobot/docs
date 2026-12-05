@@ -21,6 +21,22 @@ El equipo escribe en `content/en-US/` de la rama `docs-v2` de `filobot/docs`. Ca
 
 El formato Markdown de Weblate extrae unidades de los documentos fuente y reconstruye los archivos traducidos. Los cambios manuales en los Markdown de destino no se importan de forma fiable. Las traducciones incluidas aquí son muestras locales. Al conectar el servicio, usa esas muestras para revisar el primer PR y guarda las correcciones en Weblate. [Formato Markdown](https://docs.weblate.org/en/latest/formats/markdown.html)
 
+## Nombres de carpetas
+
+Para incorporar las etiquetas del árbol a Weblate, crea un componente monolingüe con el identificador `folders` dentro del proyecto documental. En **Source code repository** indica la URL interna del componente Markdown propietario, por ejemplo `weblate://<proyecto>/getting-started`, sustituyendo `<proyecto>` por su identificador real. Así Weblate comparte la copia Git de `filobot/docs`, su rama `docs-v2` y el destino de sus PR. [Repositorios enlazados en Weblate](https://docs.weblate.org/en/latest/vcs.html#internal-urls)
+
+| Ajuste | Valor |
+| --- | --- |
+| Formato de archivo (`file_format`) | **JSON file** (`json`) |
+| Máscara (`filemask`) | `content/*/folders.json` |
+| Archivo base monolingüe (`template`) | `content/en-US/folders.json` |
+| Plantilla para nuevas traducciones (`new_base`) | `content/en-US/folders.json` |
+| Idiomas | Inglés de Estados Unidos como fuente y español de España como destino, con el mismo estilo BCP y filtro que los artículos |
+
+En cada unidad traduce solo el valor y conserva la clave, por ejemplo `moderation/modules`. Para comprobar el alta, revisa que Weblate detecte las tres etiquetas del original y su traducción en `content/es-ES/folders.json`. Con una sesión autorizada de la API, `GET /api/components/<proyecto>/folders/` permite consultar el componente y su máscara. El push de los JSON bajo `content/**` activa la publicación tras integrar el PR. [Formato JSON](https://docs.weblate.org/en/latest/formats/json.html) · [API de componentes](https://docs.weblate.org/en/latest/api.html#components)
+
+## Texto de la interfaz
+
 Para traducir también los botones, el buscador y la navegación, autoriza la GitHub App en `filobot/docs-frontend` y añade al proyecto un componente independiente **JSON file**. Configura `https://github.com/filobot/docs-frontend.git` como repositorio, `main` como rama, `src/ui/locales/*.json` como máscara y `src/ui/locales/en-US.json` como archivo base. Sus PR de interfaz irán a `filobot/docs-frontend`. [Formato JSON](https://docs.weblate.org/en/latest/formats/json.html)
 
 ## Editar una guía

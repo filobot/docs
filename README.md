@@ -13,6 +13,19 @@ La rama `docs-v2` reúne esta edición bajo `content/`. En `main` se conserva la
 3. Contrasta los comandos y permisos con el código del bot cuando adaptes un artículo de la wiki. Actualiza la tabla de fuentes si cambia el procedimiento o la referencia. [Fuentes y correcciones por guía](docs/wiki-sources.md)
 4. Abre un PR contra `docs-v2`. Una vez integrados los cambios, la publicación inglesa y la traducción avanzan en paralelo. Weblate devuelve el Markdown español en otro PR hacia esa misma rama. Se conserva la última edición española disponible y las guías nuevas se pueden leer en inglés mientras llega su traducción. [Configuración de Weblate](weblate/README.md)
 
+## Traducir nombres de carpetas
+
+Edita la etiqueta inglesa en `content/en-US/folders.json`. La clave es la ruta real de la carpeta desde el directorio del idioma, con `/` entre niveles y sin barra inicial ni final. En `content/es-ES/folders.json`, conserva esa clave y traduce el valor. Cada etiqueta cambia el nombre que muestra el lector. Los archivos y las URL siguen usando la ruta original. [Carpetas en inglés](content/en-US/folders.json) · [Carpetas en español](content/es-ES/folders.json)
+
+La carpeta `moderation` y una subcarpeta de ejemplo, `moderation/modules`, tendrían estas etiquetas.
+
+| Clave del JSON | Valor en inglés | Valor en español |
+| --- | --- | --- |
+| `moderation` | `Moderation` | `Moderación` |
+| `moderation/modules` | `Modules` | `Módulos` |
+
+Si la etiqueta española falta o está vacía, el lector muestra la inglesa. Si tampoco hay etiqueta inglesa, usa el nombre integrado para las categorías superiores conocidas o el nombre físico de la carpeta, por ejemplo `modules`. Un PR integrado en `docs-v2` que cambie estos JSON activa la misma publicación que una edición Markdown. [Configurar la traducción de carpetas en Weblate](weblate/README.md#nombres-de-carpetas)
+
 ## Ver el resultado en local
 
 Coloca los directorios `docs` y `docs-frontend` bajo la misma carpeta y selecciona `docs-v2` en el checkout editorial. Desde `docs-frontend`, activa la versión de Node.js indicada en `.nvmrc` y ejecuta `npm ci` y `npm run dev`. [Instrucciones del frontend](https://github.com/filobot/docs-frontend#readme)
