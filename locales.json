@@ -1,7 +1,17 @@
 {
   "sourceLocale": "en-US",
   "locales": [
-    { "code": "en-US", "name": "English" },
-    { "code": "es-ES", "name": "Español" }
+    {
+      "code": "en-US",
+      "name": "English"
+    },
+    {
+      "code": "es-ES",
+      "name": "Español"
+    },
+    {
+      "code": "zh-TW",
+      "name": "繁體中文"
+    }
   ]
 }

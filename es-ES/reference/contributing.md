@@ -1,6 +1,6 @@
 # Cómo contribuir a la documentación
 
-Puedes corregir un comando del bot, aclarar un permiso o escribir una guía. Empieza por el Markdown en inglés estadounidense de `filobot/docs` y envía el cambio a la rama `docs-v2`.
+Puedes corregir un comando del bot, aclarar un permiso o escribir una guía. Empieza por el Markdown en inglés estadounidense de la rama de `filobot/docs` que quieras actualizar. Los ejemplos de esta guía usan `docs-v2`.
 
 ## Elige el archivo {#choose}
 
@@ -34,13 +34,17 @@ Cuando añadas una carpeta, edita `en-US/folders.json`. Usa su ruta completa com
 
 Weblate traduce la etiqueta de esa misma ruta. La entrada española del ejemplo es `"moderation/modules": { "label": "Módulos" }`. Todos los idiomas toman el icono, los colores y el orden del original inglés. La URL conserva la ruta inglesa aunque se traduzca el nombre de la carpeta. [Configuración de traducciones para carpetas](https://github.com/filobot/docs/blob/docs-v2/weblate/README.md#folder-labels-and-icons)
 
-Comparte la URL del artículo sin añadir el código del idioma. La de esta página es `/reference/contributing/`. La web recuerda el idioma en una cookie y la aplicación usa la preferencia guardada. Si JavaScript está desactivado, la web sirve el HTML estático en inglés.
+Copia la URL del artículo en la rama que quieras compartir. Por ejemplo, mientras `main` sea la rama predeterminada de GitHub, esta guía de `docs-v2` se abre en `/branches/b-ZG9jcy12Mg/reference/contributing/`. Cada persona puede elegir el idioma en esa misma dirección. La web guarda la rama y el idioma en cookies independientes. Un enlace con rama explícita abre esa rama. Sin JavaScript se sirve el HTML estático en inglés.
+
+Las guías de la wiki de esta rama son artículos dentro de `en-US/legacy/`. Sus versiones en español y chino tradicional están en `es-ES/legacy/` y `zh-TW/legacy/`. Para consultarlas, selecciona esta rama y abre la categoría de documentación histórica. [Guía histórica de informes](../legacy/modules/reports.md)
+
+Para retirar una guía, elimina el Markdown en inglés y todas sus traducciones en el mismo PR. Actualiza los enlaces que apunten a ella, incluidos los de las guías traducidas. Al publicarse el cambio, la página desaparece del menú y de la búsqueda.
 
 También puedes proponer cambios en la identidad visual, el destino de los enlaces, la guía inicial y la paleta principal en `site.json`. Para editar el texto de portada y de la interfaz, modifica el original en `en-US/ui.json`. Conserva las rutas completas de categoría como claves de `summaries` y los identificadores de enlace del sitio como claves de `links`. Weblate gestiona las traducciones en el `ui.json` de cada idioma. Estos archivos están en el repositorio público, por lo que puedes proponer los cambios desde el navegador. [Referencia de configuración del portal](https://github.com/filobot/docs/blob/docs-v2/docs/portal-settings.md) · [Configuración del sitio](https://github.com/filobot/docs/blob/docs-v2/site.json) · [Interfaz en inglés](https://github.com/filobot/docs/blob/docs-v2/en-US/ui.json)
 
 ## Previsualiza el cambio {#preview}
 
-Cualquier persona puede leer el Markdown en el repositorio público. Para contribuir desde el navegador, inicia sesión en GitHub y abre `en-US/` en la rama `docs-v2`. Abre una guía y pulsa el lápiz para editarla o elige **Add file → Create new file** en la carpeta correspondiente. Revisa los títulos, enlaces y bloques de código en la pestaña **Preview**. Pulsa **Commit changes** para guardar en una rama nueva. Si careces de permisos de escritura, GitHub te ofrece crear un fork para proponer el cambio en una pull request. [Abrir las guías en GitHub](https://github.com/filobot/docs/tree/docs-v2/en-US)
+Cualquier persona puede leer el Markdown en el repositorio público. Para contribuir desde el navegador, inicia sesión en GitHub y abre `en-US/` en la rama que quieras editar, por ejemplo `docs-v2`. Abre una guía y pulsa el lápiz para editarla o elige **Add file → Create new file** en la carpeta correspondiente. Revisa los títulos, enlaces y bloques de código en la pestaña **Preview**. Pulsa **Commit changes** para guardar en una rama nueva. Si careces de permisos de escritura, GitHub te ofrece crear un fork para proponer el cambio en una pull request. [Abrir las guías en GitHub](https://github.com/filobot/docs/tree/docs-v2/en-US)
 
 GitHub ejecuta **Check documentation** en la pull request. Si quieres comprobarla antes, ejecuta `python3 -I scripts/check_content.py` desde el repositorio público con Python 3.9 o posterior. En Windows, usa `py -3 -I scripts/check_content.py`. La comprobación indica qué archivo necesita atención y funciona sin acceso al frontend.
 
@@ -61,6 +65,6 @@ Si ya tienes ambos repositorios, trabaja en tus copias. Abre la dirección local
 
 ## Envía el cambio y revisa la traducción {#submit}
 
-1. Si has trabajado en local, sube tu rama a tu fork o a `filobot/docs`. En GitHub, elige `docs-v2` en **base** y tu rama en **compare**. Selecciona **Create pull request**, explica qué tarea facilita el cambio e indica cómo has comprobado los comandos o permisos. [Comparar tu rama con docs-v2](https://github.com/filobot/docs/compare/docs-v2...docs-v2)
+1. Si has trabajado en local, sube tu rama a tu fork o a `filobot/docs`. En GitHub, elige la rama de destino (en este ejemplo, `docs-v2`) en **base** y tu rama en **compare**. Selecciona **Create pull request**, explica qué tarea facilita el cambio e indica cómo has comprobado los comandos o permisos. [Comparar tu rama con docs-v2](https://github.com/filobot/docs/compare/docs-v2...docs-v2)
 2. La guía inglesa puede publicarse cuando se integre el cambio. En la misma URL, quien haya elegido español verá el original inglés hasta que llegue la primera traducción. Una guía que ya estaba traducida conserva su última versión en español mientras tanto.
 3. Cuando el componente del proyecto esté conectado, revisa el español en Weblate. Su pull request devuelve el Markdown traducido bajo `es-ES/` con la misma ruta relativa. Antes de integrarla, revisa la redacción, los ejemplos de código y los identificadores de sección. [Flujo de Weblate para Filo](https://github.com/filobot/docs/blob/docs-v2/weblate/README.md)

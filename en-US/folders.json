@@ -22,5 +22,10 @@
     "tint": "#fff0df",
     "line": "#ead7bd",
     "order": 30
+  },
+  "legacy": {
+    "label": "Legacy",
+    "icon": "archive",
+    "order": 100
   }
 }

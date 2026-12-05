@@ -31,7 +31,7 @@ class EditorialChecks(unittest.TestCase):
                                "links": [{"id": "home", "label": "Home", "href": "https://filo.gg/", "icon": "Home"}]})
         self.put("en-US/ui.json", {"links": {"home": "Home"}})
         self.put("es-ES/ui.json", {"links": {"home": "Inicio"}})
-        self.put("legacy/broken.md", "An untouched Wiki.js export has different markup.\n")
+        self.put("en-US/legacy/guide.md", "# Archived guide\n\nAn older illustration.\n\n![Example](../../assets/logo.png)\n")
 
     def put(self, name, value):
         file = self.root / name
@@ -48,6 +48,12 @@ class EditorialChecks(unittest.TestCase):
     def test_partial_translation_and_archived_files(self):
         result = self.run_check()
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_archived_guides_use_the_same_asset_checks(self):
+        self.put("en-US/legacy/guide.md", "# Archived guide\n\nOld instructions.\n\n![Example](../../assets/missing.png)\n")
+        result = self.run_check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("missing.png", result.stderr)
 
     def test_invalid_markup_and_navigation(self):
         file = "en-US/introduction.md"

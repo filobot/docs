@@ -1,5 +1,14 @@
 {
-  "essentials": { "label": "Primeros pasos" },
-  "moderation": { "label": "Moderación" },
-  "reference": { "label": "Referencia" }
+  "essentials": {
+    "label": "Primeros pasos"
+  },
+  "moderation": {
+    "label": "Moderación"
+  },
+  "reference": {
+    "label": "Referencia"
+  },
+  "legacy": {
+    "label": "Legacy"
+  }
 }

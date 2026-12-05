@@ -15,6 +15,7 @@ FILENAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\.md")
 COLOR = re.compile(r"#(?:[a-fA-F0-9]{3}|[a-fA-F0-9]{6})")
 EXPLICIT_ANCHOR = re.compile(r"\s+\{#([a-z0-9][a-z0-9-]*)\}\s*$")
 INLINE_LINK = re.compile(r"""(?<!!)\[[^\]\n]*\]\(\s*(?:<([^>\n]+)>|([^\s()]+))(?:\s+["'][^"']*["'])?\s*\)""")
+IMAGE = re.compile(r"""!\[[^\]\n]*\]\(\s*(?:<([^>\n]+)>|([^\s()]+))(?:\s+["'][^"']*["'])?\s*\)""")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 THEME_KEYS = {"ink", "text", "muted", "faint", "line", "rail", "blue", "pale", "white"}
 
@@ -88,6 +89,15 @@ def folder_file(data, source):
             require(type(value["order"]) is int and value["order"] >= 0, f"{key}.order: expected a nonnegative integer")
 
 
+def check_png(root, filename):
+    require(valid_path(filename) and filename.startswith("assets/") and filename.lower().endswith(".png") and ":" not in filename,
+            f"{filename}: expected a relative PNG path under assets/")
+    with inside(root, root / filename).open("rb") as picture:
+        header = picture.read(24)
+    require(len(header) == 24 and header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR"
+            and int.from_bytes(header[16:20], "big") and int.from_bytes(header[20:24], "big"), f"{filename}: invalid PNG header")
+
+
 def site_settings(root, data, known_pages):
     require(not data.keys() - {"name", "startPage", "githubUrl", "links", "assets", "theme"}, "unknown site setting")
     if "name" in data:
@@ -114,13 +124,8 @@ def site_settings(root, data, known_pages):
 
     assets = data.get("assets", {})
     require(isinstance(assets, dict) and not assets.keys() - {"logo", "hero", "favicon"}, "unknown asset role")
-    for role, filename in assets.items():
-        require(valid_path(filename) and filename.startswith("assets/") and filename.lower().endswith(".png") and ":" not in filename,
-                f"assets.{role}: expected a relative PNG path under assets/")
-        with inside(root, root / filename).open("rb") as picture:
-            header = picture.read(24)
-        require(len(header) == 24 and header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR"
-                and int.from_bytes(header[16:20], "big") and int.from_bytes(header[20:24], "big"), f"{filename}: invalid PNG header")
+    for filename in assets.values():
+        check_png(root, filename)
     return link_ids
 
 
@@ -186,6 +191,11 @@ def article(root, path, source):
             require(anchor and anchor not in anchors, f"ambiguous section anchor {anchor!r}")
             anchors.add(anchor)
         visible = re.sub(r"(`+).*?\1", "", line)
+        image = IMAGE.fullmatch(visible.strip())
+        if image:
+            relative = unquote(image[1] or image[2])
+            filename = posixpath.normpath(posixpath.join(path.parent.relative_to(root).as_posix(), relative))
+            check_png(root, filename)
         links.extend(match[1] or match[2] for match in INLINE_LINK.finditer(visible))
     require(fence is None, "unclosed fenced code block")
     return anchors, links
@@ -241,7 +251,7 @@ def check(root):
             require(FILENAME.fullmatch(file.name), f"{file.relative_to(root)}: use a lowercase kebab-case filename")
             try:
                 slug = file.relative_to(directory).with_suffix("").as_posix()
-                require(slug.split("/")[0] not in {"legacy", "branches"}, "reserved edition path")
+                require(slug.split("/")[0] != "branches", "reserved edition path")
                 pages[locale][slug] = article(root, file, locale == "en-US")
             except ValueError as exc:
                 raise ValueError(f"{file.relative_to(root)}: {exc}") from exc

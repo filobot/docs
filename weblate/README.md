@@ -1,14 +1,14 @@
 # Weblate and GitHub
 
-US English is the editorial source. Write guides, folder labels and interface text under `en-US/` on the `docs-v2` branch of `filobot/docs`. Weblate manages translations and returns them to the same relative paths under each target locale, such as `es-ES/`. The frontend builds the published files into the reader and search index.
+US English is the editorial source. Write guides, folder labels and interface text under `en-US/` on the `docs-v2` branch of `filobot/docs`. Weblate manages translations and returns them to the same relative paths under each target locale, such as `es-ES/` and `zh-TW/`. To maintain a different Git branch independently, configure its own repository-owning component and matching linked components. The frontend builds the published files into the reader and search index.
 
 ## Connect the documentation project
 
 1. Connect the `filobot/docs` repository using the Weblate GitHub App. Select the `docs-v2` branch, configure the GitHub pull request workflow and enable pushing after Weblate commits. The app forwards repository events to Weblate. [GitHub notifications](https://docs.weblate.org/en/latest/admin/code-hosting.html#github-notifications)
-2. Create the initial `getting-started` component with the settings below. Add Spanish (Spain) as a target language. The locale directory names come from Filo’s website manifest. [Filo website locales](https://github.com/filobot/translate/blob/892f369363b3504d3d91e6c8c4713d85c63b80e5/manifest.json)
+2. Create the initial `getting-started` component with the settings below. Add Spanish (Spain) and Traditional Chinese (Taiwan) as target languages. The existing wiki translations share identical paths below `es-ES/legacy/` and `zh-TW/legacy/`. The locale directory names come from Filo’s website manifest. [Filo website locales](https://github.com/filobot/translate/blob/892f369363b3504d3d91e6c8c4713d85c63b80e5/manifest.json)
 3. On the component that owns the repository, install **Component discovery** using `discovery.json`, or edit the existing add-on. The instance must support **Define the file mask** for discovery from English sources alone. Check the preview and confirm the masks. Install **Add missing languages** to make the project’s target languages available to newly discovered guides. [Discovery configuration](discovery.json) · [Source-file discovery](https://docs.weblate.org/en/latest/admin/addons.html#discovering-components-without-translation-files) · [Language synchronization](https://docs.weblate.org/en/latest/admin/addons.html#add-missing-languages)
 4. Configure the machine translation service the team will use. For **Automatic translation**, choose **Machine translation**, select that service, use the query `state:empty OR is:needs-editing` and choose **Add as translation**. Apply the read-only rules for nonlinguistic folder settings described below before enabling automatic translation on that component. Review the Spanish wording in the resulting pull request. [Automatic translation](https://docs.weblate.org/en/latest/admin/addons.html#automatic-translation)
-5. Connect the content repository’s deploy hook so that an English or translated change merged into `docs-v2` requests a production build of `filobot/docs-frontend`. [Publishing instructions](../README.md#publish-content-changes)
+5. After merging an English or translated change, check that the repository webhook requests a production build of `filobot/docs-frontend`. [Publishing instructions](../README.md#publish-content-changes)
 
 | Initial component setting | Value |
 | --- | --- |
@@ -17,7 +17,7 @@ US English is the editorial source. Write guides, folder labels and interface te
 | File mask | `*/essentials/getting-started.md` |
 | Monolingual base and template for new translations | `en-US/essentials/getting-started.md` |
 | Language code style | **BCP style using hyphen as a separator, including country code**. Preserve both the hyphen and the region in locale paths. [Weblate setting](https://docs.weblate.org/en/latest/admin/projects.html#language-code-style) |
-| Language filter | `^(en-US\|es-ES)$` |
+| Language filter | `^(en-US\|es-ES\|zh-TW)$` |
 
 Weblate extracts translatable units from source Markdown and reconstructs the target file. When connecting an existing repository, use the checked-in Spanish guides to review the first generated pull request, then maintain translations in Weblate. Edits made directly to translated Markdown may not import reliably. [Weblate Markdown format](https://docs.weblate.org/en/latest/formats/markdown.html)
 
@@ -44,7 +44,7 @@ The full directory path is a literal JSON key, for example `moderation/modules`.
 
 When upgrading a plain string, move the English text into the new object’s `label` field at the same path. Weblate will see a new key, for example `moderation.label` in place of `moderation`. Preserve the existing translated wording under that new key when migrating, rescan, and check the new label in Weblate before merging its pull request. Paths using the older string value remain supported. Use matching string values for those paths in translations or matching `label` fields for the object form.
 
-To protect metadata, first search within the `folders` component for `key:r"[.](icon|tone|tint|line|order)$"`. With the three current source entries, the results should contain three `.icon` keys and zero `.label` keys. Install **Bulk edit** on this component using the same query. Under **Source flags → Add flags**, enter `read-only` and leave the state unchanged. This source flag applies to translations in every language and the add-on runs again on component updates. Plain JSON has no in-file read-only marker. Apply this setting in Weblate and confirm that a label is editable and an icon identifier is locked. [Weblate bulk-edit add-on](https://docs.weblate.org/en/latest/admin/addons.html#bulk-edit) · [Translation flags](https://docs.weblate.org/en/latest/admin/checks.html#customizing-behavior-using-flags)
+To protect metadata, first search within the `folders` component for `key:r"[.](icon|tone|tint|line|order)$"`. The search should match metadata keys such as `.icon` and leave every `.label` editable. Install **Bulk edit** on this component using the same query. Under **Source flags → Add flags**, enter `read-only` and leave the state unchanged. This source flag applies to translations in every language and the add-on runs again on component updates. Plain JSON has no in-file read-only marker. Apply this setting in Weblate and confirm that a label is editable and an icon identifier is locked. [Weblate bulk-edit add-on](https://docs.weblate.org/en/latest/admin/addons.html#bulk-edit) · [Translation flags](https://docs.weblate.org/en/latest/admin/checks.html#customizing-behavior-using-flags)
 
 With authorized API access, `GET /api/components/<project>/folders/` shows the configured component and file mask. Check that the generated translation update targets the correct locale directory. [Weblate component API](https://docs.weblate.org/en/latest/api.html#components)
 
@@ -56,7 +56,7 @@ Keep interface keys stable, including category paths inside `summaries` and link
 
 ## Add another language
 
-Add its BCP 47 code and display name to `locales.json`, enable it in Weblate and expand the language filter in `discovery.json`, the installed discovery add-on and existing components, including `folders` and `ui`. For Brazilian Portuguese, for example, use `^(en-US|es-ES|pt-BR)$`. Check that Weblate writes into `pt-BR/` with the capitalization from the manifest. The publication workflow recognizes locale directories with two- or three-letter language codes and optional subtags such as `pt-BR` and `zh-Hant-TW`. [Locale manifest](../locales.json) · [Discovery settings](discovery.json) · [Publication filters](../.github/workflows/rebuild-documentation.yml)
+Add its BCP 47 code and display name to `locales.json`, enable it in Weblate and expand the language filter in `discovery.json`, the installed discovery add-on and existing components, including `folders` and `ui`. For Brazilian Portuguese, for example, use `^(en-US|es-ES|zh-TW|pt-BR)$`. Check that Weblate writes into `pt-BR/` with the capitalization from the manifest. The repository webhook picks up the merged translation in its locale directory. [Locale manifest](../locales.json) · [Discovery settings](discovery.json)
 
 ## Check the first update
 
@@ -72,7 +72,7 @@ Update an English sentence and merge it into `docs-v2`. Open the translation pul
 
 ## What readers see
 
-- All locales share the same public article URL. At `/reference/contributing/`, for example, the web reader uses its language cookie and the mobile reader uses its saved preference. Without JavaScript, the static HTML is English. Locale directories such as `en-US/` and `es-ES/` are Git paths.
+- All locales share the same public article URL. At `/branches/b-ZG9jcy12Mg/reference/contributing/` on `docs-v2`, for example, the web reader uses its language cookie and the mobile reader uses its saved preference. Without JavaScript, the static HTML is English. Locale directories such as `en-US/` and `es-ES/` are Git paths.
 - Until a new translation arrives, the reader displays the English guide with a language notice. When an English article changes, readers using Spanish keep seeing the last published translation until its update is merged. Weblate tracks which individual units need attention.
 - An empty or invalid translated article falls back to the full English version. The build log identifies formatting errors in translations.
 - Android and iOS bundle an offline edition. On launch, the reader displays its local copy and checks `https://docs.filo.gg/editions.v2.json` for updates. To use another deployment, set `EXPO_PUBLIC_DOCS_CATALOG_URL` to that index’s HTTPS URL. [Mobile catalog](https://github.com/filobot/docs-frontend#readme)

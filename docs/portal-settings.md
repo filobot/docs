@@ -1,6 +1,6 @@
 # Customize the documentation portal
 
-Open a pull request against `docs-v2` in this repository. A merged change to the configuration, artwork, interface text or guides triggers a new static build. Each edition carries its settings and images in the catalog the web and mobile readers use.
+Open a pull request against the branch you want to update, such as `docs-v2`. The repository’s webhook requests a static build when a change to the configuration, artwork, interface text or guides is merged. Each branch carries its own settings and images in the catalog the web and mobile readers use.
 
 | What you want to change | File to edit |
 | --- | --- |
@@ -35,8 +35,8 @@ Create a guide under the new directory, then add a key for the **full folder pat
 }
 ```
 
-The icon, priority and colors come from the English file in every language. Lower priorities appear first among siblings. The top-level URL segments `legacy` and `branches` belong to the archive and the edition selector. A label can also be a plain string. To describe a homepage category, add its path and description under `summaries` in `en-US/ui.json`. [Choose a Lucide icon](https://lucide.dev/icons/)
+The icon, priority and colors come from the English file in every language. Lower priorities appear first among siblings. The top-level URL segment `branches` is reserved for the branch selector. A label can also be a plain string. To describe a homepage category, add its path and description under `summaries` in `en-US/ui.json`. [Choose a Lucide icon](https://lucide.dev/icons/)
 
 ## Publish a translation
 
-Weblate writes translated interface strings, visible folder labels and guides into the matching locale directory. Keep source keys, paths, icon identifiers and section IDs stable. The language selector changes the text at the same address. A link such as `/moderation/reports/` opens in the recipient's selected language. [Contribution guide](../en-US/reference/contributing.md) · [Weblate setup](../weblate/README.md)
+Weblate writes translated interface strings, visible folder labels and guides into the matching locale directory. Keep source keys, paths, icon identifiers and section IDs stable. The language selector changes the text at the same address. A link such as `/branches/b-ZG9jcy12Mg/moderation/reports/` on `docs-v2` while `main` is the default opens in the recipient's selected language. [Contribution guide](../en-US/reference/contributing.md) · [Weblate setup](../weblate/README.md)

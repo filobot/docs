@@ -1,7 +1,7 @@
 {
   "match": "^en-US/(?P<component>(?:[^/]+/)*[a-z0-9]+(?:-[a-z0-9]+)*)\\.md$",
   "file_format": "markdown",
-  "language_regex": "^(en-US|es-ES)$",
+  "language_regex": "^(en-US|es-ES|zh-TW)$",
   "name_template": "{{ component }}",
   "base_file_template": "en-US/{{ component }}.md",
   "new_base_template": "en-US/{{ component }}.md",
