@@ -4,7 +4,15 @@ on:
   push:
     branches: [main, 'docs-v*']
     paths:
-      - 'content/**'
+      - 'locales.json'
+      - '[A-Za-z][A-Za-z]/**/*.md'
+      - '[A-Za-z][A-Za-z]/folders.json'
+      - '[A-Za-z][A-Za-z][A-Za-z]/**/*.md'
+      - '[A-Za-z][A-Za-z][A-Za-z]/folders.json'
+      - '[A-Za-z][A-Za-z]-*/**/*.md'
+      - '[A-Za-z][A-Za-z]-*/folders.json'
+      - '[A-Za-z][A-Za-z][A-Za-z]-*/**/*.md'
+      - '[A-Za-z][A-Za-z][A-Za-z]-*/folders.json'
   workflow_dispatch:
 
 permissions: {}

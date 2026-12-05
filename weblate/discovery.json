@@ -1,11 +1,11 @@
 {
-  "match": "^content/en-US/(?P<component>(?:[^/]+/)*[a-z0-9]+(?:-[a-z0-9]+)*)\\.md$",
+  "match": "^en-US/(?P<component>(?:[^/]+/)*[a-z0-9]+(?:-[a-z0-9]+)*)\\.md$",
   "file_format": "markdown",
   "language_regex": "^(en-US|es-ES)$",
   "name_template": "{{ component }}",
-  "base_file_template": "content/en-US/{{ component }}.md",
-  "new_base_template": "content/en-US/{{ component }}.md",
-  "filemask_template": "content/*/{{ component }}.md",
+  "base_file_template": "en-US/{{ component }}.md",
+  "new_base_template": "en-US/{{ component }}.md",
+  "filemask_template": "*/{{ component }}.md",
   "copy_addons": false,
   "remove": false
 }
