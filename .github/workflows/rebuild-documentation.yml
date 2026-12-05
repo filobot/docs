@@ -1,0 +1,34 @@
+name: Rebuild documentation
+
+on:
+  push:
+    branches: [main, 'docs-v*']
+    paths:
+      - 'content/**'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify-pages:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/docs-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Request a build of docs-frontend
+        env:
+          PAGES_DEPLOY_HOOK_URL: ${{ secrets.PAGES_DEPLOY_HOOK_URL }}
+        shell: bash
+        run: |
+          if [[ -z "$PAGES_DEPLOY_HOOK_URL" ]]; then
+            echo 'Publication skipped. Set PAGES_DEPLOY_HOOK_URL and run this workflow again.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          if ! status=$(curl --silent --fail --output /dev/null --write-out '%{http_code}' \
+            --connect-timeout 10 --max-time 20 --retry 2 --retry-max-time 75 \
+            --request POST "$PAGES_DEPLOY_HOOK_URL") || [[ "$status" != 2?? ]]; then
+            echo "::error::Cloudflare Pages did not accept the build request (HTTP $status)."
+            exit 1
+          fi
+          echo 'Cloudflare Pages accepted the request. Check the build in the Pages project.' >> "$GITHUB_STEP_SUMMARY"

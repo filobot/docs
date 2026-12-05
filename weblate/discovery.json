@@ -1,0 +1,11 @@
+{
+  "match": "^content/en-US/(?P<group>essentials|moderation|reference)/(?P<component>[a-z0-9-]+)\\.md$",
+  "file_format": "markdown",
+  "language_regex": "^(en-US|es-ES)$",
+  "name_template": "{{ component }}",
+  "base_file_template": "content/en-US/{{ group }}/{{ component }}.md",
+  "new_base_template": "content/en-US/{{ group }}/{{ component }}.md",
+  "filemask_template": "content/*/{{ group }}/{{ component }}.md",
+  "copy_addons": false,
+  "remove": false
+}

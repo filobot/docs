@@ -1,0 +1,23 @@
+# Audit logs
+
+Send selected server events to a text channel where your moderation team can follow changes.
+
+## Enable logging {#enable}
+
+Create a text channel for the log and give Filo **Manage Webhooks** there. Filo uses a webhook to deliver entries. Reserve a separate channel for member and message reports.
+
+```discord
+/logging enable
+```
+
+## Select events and destinations {#events}
+
+1. Run `/logging events`, choose **Enable**, and select an event category. You can record an individual event such as a channel update.
+2. Run `/logging channel`, choose the destination text channel, then select which events should go there.
+3. Use `/logging view` to check the status and destination for each event you enabled.
+
+## Check delivery {#delivery}
+
+If you enabled channel updates, rename a test channel and look for the entry in the log. If it is missing, verify that the event is enabled, its destination is set, and Filo's webhook still exists in that channel.
+
+[Logging in the Filo Wiki](https://wiki.filobot.xyz/en/modules/logging)

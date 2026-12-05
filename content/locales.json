@@ -1,0 +1,7 @@
+{
+  "sourceLocale": "en-US",
+  "locales": [
+    { "code": "en-US", "name": "English" },
+    { "code": "es-ES", "name": "Español" }
+  ]
+}
