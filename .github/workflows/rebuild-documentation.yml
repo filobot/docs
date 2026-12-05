@@ -21,6 +21,7 @@ jobs:
         shell: bash
         run: |
           if [[ -z "$PAGES_DEPLOY_HOOK_URL" ]]; then
+            echo '::notice title=Publication skipped::Set the PAGES_DEPLOY_HOOK_URL repository secret in filobot/docs and rerun this workflow.'
             echo 'Publication skipped. Set PAGES_DEPLOY_HOOK_URL and run this workflow again.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
