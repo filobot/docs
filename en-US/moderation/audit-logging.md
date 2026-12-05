@@ -1,3 +1,7 @@
+---
+icon: FileText
+---
+
 # Audit logs
 
 Send selected server events to a text channel where your moderation team can follow changes.

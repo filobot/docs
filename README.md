@@ -8,10 +8,20 @@ En `docs-v2`, cada idioma tiene su propia carpeta en la raíz y `locales.json` d
 
 ## Editar una guía
 
+Puedes seguir el proceso desde la elección del archivo hasta la revisión del PR en la [guía de contribución en español](es-ES/reference/contributing.md) o en su [original en inglés](en-US/reference/contributing.md).
+
 1. Crea el original en `en-US/` de `docs-v2`, directamente en esa carpeta o dentro de las subcarpetas que necesites. Usa nombres en inglés para las rutas públicas y minúsculas, números y guiones para los archivos, por ejemplo `first-steps.md`. La ruta relativa completa identifica el artículo. Por eso pueden coexistir `moderation/modules/anti-spam/setup.md` y `moderation/modules/anti-raid/setup.md`. La traducción de la primera guía se guarda en `es-ES/moderation/modules/anti-spam/setup.md`. Para mostrar «Moderación» en el menú, edita `es-ES/folders.json`.
 2. Escribe el título como encabezado de nivel uno y el resumen en el primer párrafo. Las secciones pueden tener un identificador explícito, como `## Open the setup menu {#setup}`, para compartir el mismo enlace entre idiomas. El lector admite párrafos, listas, citas, código y tablas Markdown. [Ejemplo de guía](en-US/essentials/getting-started.md)
 3. Contrasta los comandos y permisos con el código del bot cuando adaptes un artículo de la wiki. Actualiza la tabla de fuentes si cambia el procedimiento o la referencia. [Fuentes y correcciones por guía](docs/wiki-sources.md)
 4. Abre un PR contra `docs-v2`. Una vez integrados los cambios, la publicación inglesa y la traducción avanzan en paralelo. Weblate devuelve el Markdown español en otro PR hacia esa misma rama. Se conserva la última edición española disponible y las guías nuevas se pueden leer en inglés mientras llega su traducción. [Configuración de Weblate](weblate/README.md)
+
+Para asignar un icono al artículo, añade una cabecera YAML al principio del original inglés, antes del título. Las traducciones lo heredan de ese archivo. Puedes copiar un nombre de Lucide como `book-open` o usar `BookOpen`. Si falta o la versión instalada no lo reconoce, el lector usa `FileText`. [Catálogo de Lucide](https://lucide.dev/icons/)
+
+```yaml
+---
+icon: book-open
+---
+```
 
 ## Traducir nombres de carpetas
 

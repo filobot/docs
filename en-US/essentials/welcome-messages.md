@@ -1,3 +1,7 @@
+---
+icon: FileText
+---
+
 # Welcome messages
 
 Greet each new member in a channel of your choice. You can also give newcomers a role when they join.

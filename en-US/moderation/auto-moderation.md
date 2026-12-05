@@ -1,3 +1,7 @@
+---
+icon: ShieldCheck
+---
+
 # Auto moderation
 
 Set up moderation levels that apply a sanction when a member meets the conditions you choose.

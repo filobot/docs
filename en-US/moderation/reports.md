@@ -1,3 +1,7 @@
+---
+icon: Flag
+---
+
 # Member and message reports
 
 Let members flag a message or another member for your moderation team to review.

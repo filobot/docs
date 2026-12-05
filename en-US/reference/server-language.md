@@ -1,3 +1,7 @@
+---
+icon: Languages
+---
+
 # Server language
 
 Choose the language Filo uses when it responds in your Discord server.

@@ -1,0 +1,62 @@
+---
+icon: BookOpen
+---
+
+# Contribute to the documentation
+
+Correct a bot command, explain a permission, or write a new guide. Start with the US English Markdown in `filobot/docs` and submit your change to the `docs-v2` branch.
+
+## Choose a file {#choose}
+
+For a correction, edit the existing guide under `en-US/` so readers can keep using their bookmarks. For a new guide, choose the task it will help someone complete. Use English folder names and a lowercase filename with hyphens, such as `en-US/moderation/modules/reports/check-access.md`. The folders form part of the address, so different folders can each contain a `setup.md`. [Browse the English guides](https://github.com/filobot/docs/tree/docs-v2/en-US)
+
+## Write the guide {#write}
+
+Give the guide one level-one heading and put a short summary in the next paragraph. An optional YAML header at the very top sets the article icon. Here is a complete example.
+
+```markdown
+---
+icon: shield-check
+---
+
+# Check access to the report channel
+
+Check whether Filo can see the channel where reports should appear.
+
+## Review channel permissions {#check-channel}
+
+Open the channel's permission settings and check whether Filo can view it.
+```
+
+Choose a Lucide icon by its name, for example `shield-check` or `ShieldCheck`. Set it on the English file at the article's full path. The Spanish version inherits it. The reader uses `FileText` if you omit the icon or the installed Lucide version does not contain it. [Browse Lucide icons](https://lucide.dev/icons/)
+
+Use paragraphs, simple lists, quotes, fenced code blocks and Markdown tables. Give sections distinct IDs such as `{#check-channel}` and keep those IDs when translating. Link to other guides with relative paths and, when needed, a section ID. From this page, `../essentials/getting-started.md#invite` opens the invitation steps. [Invite Filo](../essentials/getting-started.md#invite)
+
+## Name a folder in each language {#folders}
+
+When adding a folder, edit `en-US/folders.json` to give it a readable label. Use its full directory path as the key, without an opening or closing slash. For example, `"moderation/modules": "Modules"` in English and `"moderation/modules": "Módulos"` in `es-ES/folders.json` label the same directory. The keys, Markdown paths and public URLs stay the same in both languages apart from the locale. While a label is awaiting translation, the reader uses the English label if available. [English folder labels](https://github.com/filobot/docs/blob/docs-v2/en-US/folders.json)
+
+## Preview your change {#preview}
+
+Anyone can read the Markdown in the public content repository. To contribute in your browser, sign in to GitHub and open `en-US/` on the `docs-v2` branch. Open a guide and select the pencil to edit it, or use **Add file → Create new file** in the appropriate folder. Select **Preview** to check your headings, links and code blocks. Use **Commit changes** to save to a new branch. If you have no write access, GitHub offers a fork so you can propose the edit in a pull request. [Open the English guides on GitHub](https://github.com/filobot/docs/tree/docs-v2/en-US)
+
+If you have read access to the private frontend repository, you can also preview the article in the full Filo reader. Clone the two repositories side by side and create a content branch before editing. Use the Node.js version specified in `docs-frontend/.nvmrc`.
+
+```sh
+git clone --branch docs-v2 https://github.com/filobot/docs.git
+cd docs
+git switch -c docs/check-report-access
+cd ..
+git clone https://github.com/filobot/docs-frontend.git
+cd docs-frontend
+npm ci
+npm run dev
+```
+
+If you already have both checkouts, use your existing copies. Open the local URL printed by Vite, select your content branch in the version menu, and open the article. Check the icon, section links and folder names. Save another edit to see it in the reader. [Frontend setup](https://github.com/filobot/docs-frontend#run-locally)
+
+## Submit and translate {#submit}
+
+1. If you edited locally, push your branch to your fork or to `filobot/docs`. On GitHub, choose `docs-v2` as **base** and your branch as **compare**, then select **Create pull request**. Explain which task the change helps with and how you checked any commands or permissions. [Compare your branch with docs-v2](https://github.com/filobot/docs/compare/docs-v2...docs-v2)
+2. The English guide can publish as soon as the change is merged. A new guide displays in English on the Spanish route until its translation arrives. An existing guide keeps its last Spanish text in the meantime.
+3. Use Weblate for Spanish revisions once the project component is connected. Its pull request returns the translated Markdown under `es-ES/` at the same relative path. Review the wording, code examples and section IDs before merging. [Weblate workflow for Filo](https://github.com/filobot/docs/blob/docs-v2/weblate/README.md)

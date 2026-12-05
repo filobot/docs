@@ -1,3 +1,7 @@
+---
+icon: KeyRound
+---
+
 # Roles and permissions
 
 Give your team access to setup and check which members Filo can moderate.

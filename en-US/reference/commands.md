@@ -1,3 +1,7 @@
+---
+icon: Terminal
+---
+
 # Command reference
 
 Find the right command in Discord and control which commands are available in your server.

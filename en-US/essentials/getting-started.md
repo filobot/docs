@@ -1,3 +1,7 @@
+---
+icon: Rocket
+---
+
 # Getting started
 
 Invite Filo to your Discord server, open the setup menu, and choose the language your community will see.
