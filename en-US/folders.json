@@ -27,5 +27,35 @@
     "label": "Legacy",
     "icon": "archive",
     "order": 100
+  },
+  "legacy/getting-started": {
+    "label": "Getting started"
+  },
+  "legacy/modules": {
+    "label": "Modules"
+  },
+  "legacy/topics": {
+    "label": "Topics"
+  },
+  "legacy/modules/commands": {
+    "label": "Commands"
+  },
+  "legacy/modules/farewells": {
+    "label": "Farewells"
+  },
+  "legacy/modules/guild": {
+    "label": "Guild"
+  },
+  "legacy/modules/guild/role": {
+    "label": "Roles"
+  },
+  "legacy/modules/member-counter": {
+    "label": "Member counter"
+  },
+  "legacy/modules/moderation-parameters": {
+    "label": "Moderation parameters"
+  },
+  "legacy/modules/welcomes": {
+    "label": "Welcomes"
   }
 }

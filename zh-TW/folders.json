@@ -1,5 +1,35 @@
 {
   "legacy": {
     "label": "舊版文件"
+  },
+  "legacy/getting-started": {
+    "label": "入門指南"
+  },
+  "legacy/modules": {
+    "label": "模組"
+  },
+  "legacy/topics": {
+    "label": "主題"
+  },
+  "legacy/modules/commands": {
+    "label": "指令"
+  },
+  "legacy/modules/farewells": {
+    "label": "離開訊息"
+  },
+  "legacy/modules/guild": {
+    "label": "伺服器"
+  },
+  "legacy/modules/guild/role": {
+    "label": "身分組"
+  },
+  "legacy/modules/member-counter": {
+    "label": "成員計數器"
+  },
+  "legacy/modules/moderation-parameters": {
+    "label": "管理設定"
+  },
+  "legacy/modules/welcomes": {
+    "label": "歡迎訊息"
   }
 }

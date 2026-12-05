@@ -10,5 +10,35 @@
   },
   "legacy": {
     "label": "Legacy"
+  },
+  "legacy/getting-started": {
+    "label": "Primeros pasos"
+  },
+  "legacy/modules": {
+    "label": "Módulos"
+  },
+  "legacy/topics": {
+    "label": "Temas"
+  },
+  "legacy/modules/commands": {
+    "label": "Comandos"
+  },
+  "legacy/modules/farewells": {
+    "label": "Despedidas"
+  },
+  "legacy/modules/guild": {
+    "label": "Servidor"
+  },
+  "legacy/modules/guild/role": {
+    "label": "Roles"
+  },
+  "legacy/modules/member-counter": {
+    "label": "Contador de miembros"
+  },
+  "legacy/modules/moderation-parameters": {
+    "label": "Parámetros de moderación"
+  },
+  "legacy/modules/welcomes": {
+    "label": "Bienvenidas"
   }
 }
