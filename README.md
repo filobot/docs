@@ -13,7 +13,7 @@ La rama `docs-v2` reúne esta edición bajo `content/`. En `main` se conserva la
 
 ## Ver el resultado en local
 
-Coloca los directorios `docs` y `docs-frontend` bajo la misma carpeta y selecciona `docs-v2` en el checkout editorial. Desde `docs-frontend`, ejecuta `npm ci` y `npm run dev` con Node.js 22.12 o posterior. [Instrucciones del frontend](https://github.com/filobot/docs-frontend#readme)
+Coloca los directorios `docs` y `docs-frontend` bajo la misma carpeta y selecciona `docs-v2` en el checkout editorial. Desde `docs-frontend`, activa la versión de Node.js indicada en `.nvmrc` y ejecuta `npm ci` y `npm run dev`. [Instrucciones del frontend](https://github.com/filobot/docs-frontend#readme)
 
 ## Publicar los cambios de contenido
 
