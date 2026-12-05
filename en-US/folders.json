@@ -1,5 +1,26 @@
 {
-  "essentials": "Essentials",
-  "moderation": "Moderation",
-  "reference": "Reference"
+  "essentials": {
+    "label": "Essentials",
+    "icon": "compass",
+    "tone": "#137a91",
+    "tint": "#e2f5f7",
+    "line": "#badfe4",
+    "order": 10
+  },
+  "moderation": {
+    "label": "Moderation",
+    "icon": "shield-check",
+    "tone": "#80559e",
+    "tint": "#f2eaf8",
+    "line": "#ddcde9",
+    "order": 20
+  },
+  "reference": {
+    "label": "Reference",
+    "icon": "terminal",
+    "tone": "#a4612a",
+    "tint": "#fff0df",
+    "line": "#ead7bd",
+    "order": 30
+  }
 }

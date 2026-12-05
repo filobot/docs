@@ -1,0 +1,42 @@
+# Customize the documentation portal
+
+Open a pull request against `docs-v2` in this repository. A merged change to the configuration, artwork, interface text or guides triggers a new static build. Each edition carries its settings and images in the catalog the web and mobile readers use.
+
+| What you want to change | File to edit |
+| --- | --- |
+| Site name, header repository link, featured guide, external menu links, artwork or palette | [site.json](../site.json) |
+| Homepage title, introduction, buttons, interface text, link labels or category summaries | [en-US/ui.json](../en-US/ui.json) |
+| Folder names, icons, category colors and sibling order | [en-US/folders.json](../en-US/folders.json) |
+| A guide's content, title, summary or icon | Its Markdown file under [en-US](../en-US/) |
+| Available languages and their display names | [locales.json](../locales.json) |
+
+## Brand and navigation
+
+- `name` sets the portal name. `startPage` is the full path of the homepage's featured guide, such as `essentials/getting-started`, without a locale or `.md` extension.
+- `assets.logo`, `assets.hero` and `assets.favicon` reference PNG files under [assets](../assets/). Replace an image there or change its path. Mobile readers refresh the logo and cover with their offline catalog. The browser uses the favicon for its tab.
+- `theme` accepts three- or six-digit hexadecimal colors. `ink` and `text` control primary text, `muted` and `faint` secondary text, `blue` the accent, `line` borders, `rail` the navigation background, `pale` highlighted backgrounds and `white` light surfaces.
+- `links` is an ordered list. Each entry has a stable `id`, a default English `label`, an HTTPS `href` and a Lucide `icon`. Use the same ID under `links` in the locale's `ui.json` for an editable or translated label. An empty list hides these links. Set `githubUrl` to an empty string to hide the separate repository button.
+
+## Add a subcategory
+
+Create a guide under the new directory, then add a key for the **full folder path** in `en-US/folders.json`. This example groups abuse reports under moderation.
+
+```json
+{
+  "moderation": { "label": "Moderation", "icon": "shield-check" },
+  "moderation/reports": {
+    "label": "Reports",
+    "icon": "flag",
+    "order": 1,
+    "tone": "#80559e",
+    "tint": "#f2eaf8",
+    "line": "#ddcde9"
+  }
+}
+```
+
+The icon, priority and colors come from the English file in every language. Lower priorities appear first among siblings. The top-level URL segments `legacy` and `branches` belong to the archive and the edition selector. A label can also be a plain string. To describe a homepage category, add its path and description under `summaries` in `en-US/ui.json`. [Choose a Lucide icon](https://lucide.dev/icons/)
+
+## Publish a translation
+
+Weblate writes translated interface strings, visible folder labels and guides into the matching locale directory. Keep source keys, paths, icon identifiers and section IDs stable. The language selector changes the text at the same address. A link such as `/moderation/reports/` opens in the recipient's selected language. [Contribution guide](../en-US/reference/contributing.md) · [Weblate setup](../weblate/README.md)

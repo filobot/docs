@@ -5,14 +5,22 @@ on:
     branches: [main, 'docs-v*']
     paths:
       - 'locales.json'
+      - 'site.json'
+      - 'assets/**'
+      - 'legacy/**/*.md'
+      - 'legacy/resources/**'
       - '[A-Za-z][A-Za-z]/**/*.md'
       - '[A-Za-z][A-Za-z]/folders.json'
+      - '[A-Za-z][A-Za-z]/ui.json'
       - '[A-Za-z][A-Za-z][A-Za-z]/**/*.md'
       - '[A-Za-z][A-Za-z][A-Za-z]/folders.json'
+      - '[A-Za-z][A-Za-z][A-Za-z]/ui.json'
       - '[A-Za-z][A-Za-z]-*/**/*.md'
       - '[A-Za-z][A-Za-z]-*/folders.json'
+      - '[A-Za-z][A-Za-z]-*/ui.json'
       - '[A-Za-z][A-Za-z][A-Za-z]-*/**/*.md'
       - '[A-Za-z][A-Za-z][A-Za-z]-*/folders.json'
+      - '[A-Za-z][A-Za-z][A-Za-z]-*/ui.json'
   workflow_dispatch:
 
 permissions: {}

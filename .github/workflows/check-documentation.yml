@@ -1,0 +1,49 @@
+name: Check documentation
+
+on:
+  push:
+    branches: [main, 'docs-v*']
+  pull_request:
+    branches: [main, 'docs-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  editorial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the validator from the target branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: base
+          persist-credentials: false
+      - name: Get the published validator when the base predates it
+        if: hashFiles('base/scripts/check_content.py') == ''
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ github.repository }}
+          ref: docs-v2
+          path: published
+          persist-credentials: false
+      - name: Check out the proposed documentation
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: candidate
+          persist-credentials: false
+      - name: Validate the proposed content
+        shell: bash
+        run: |
+          if [[ -f base/scripts/check_content.py ]]; then
+            python3 -I base/scripts/check_content.py candidate
+          elif [[ -f published/scripts/check_content.py ]]; then
+            if [[ -f candidate/locales.json || -f base/locales.json ]]; then
+              python3 -I published/scripts/check_content.py candidate
+            else
+              echo '::notice::This branch still contains only the historical wiki.'
+            fi
+          else
+            echo '::notice::This first merge introduces the editorial validator. No version is available on either trusted branch yet.'
+          fi

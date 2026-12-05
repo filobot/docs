@@ -1,0 +1,41 @@
+{
+  "name": "Filo Docs",
+  "startPage": "essentials/getting-started",
+  "githubUrl": "https://github.com/filobot",
+  "links": [
+    {
+      "id": "website",
+      "label": "Website",
+      "href": "https://filo.gg/",
+      "icon": "globe-2"
+    },
+    {
+      "id": "invite-filo",
+      "label": "Invite Filo",
+      "href": "https://filo.gg/invite/",
+      "icon": "link-2"
+    },
+    {
+      "id": "discord-server",
+      "label": "Discord server",
+      "href": "https://filo.gg/discord/",
+      "icon": "message-circle"
+    }
+  ],
+  "assets": {
+    "logo": "assets/wordmark.png",
+    "hero": "assets/filo-cloud.png",
+    "favicon": "assets/icon.png"
+  },
+  "theme": {
+    "ink": "#12253d",
+    "text": "#34485d",
+    "muted": "#576d81",
+    "faint": "#6d8093",
+    "line": "#dce4ec",
+    "rail": "#f7f9fc",
+    "blue": "#176b9f",
+    "pale": "#e7f2fc",
+    "white": "#ffffff"
+  }
+}

@@ -32,13 +32,21 @@ Choose a Lucide icon by its name, for example `shield-check` or `ShieldCheck`. S
 
 Use paragraphs, simple lists, quotes, fenced code blocks and Markdown tables. Give sections distinct IDs such as `{#check-channel}` and keep those IDs when translating. Link to other guides with relative paths and, when needed, a section ID. From this page, `../essentials/getting-started.md#invite` opens the invitation steps. [Invite Filo](../essentials/getting-started.md#invite)
 
-## Name a folder in each language {#folders}
+## Customize folders and navigation {#folders}
 
-When adding a folder, edit `en-US/folders.json` to give it a readable label. Use its full directory path as the key, without an opening or closing slash. For example, `"moderation/modules": "Modules"` in English and `"moderation/modules": "Módulos"` in `es-ES/folders.json` label the same directory. The keys, Markdown paths and public URLs stay the same in both languages apart from the locale. While a label is awaiting translation, the reader uses the English label if available. [English folder labels](https://github.com/filobot/docs/blob/docs-v2/en-US/folders.json)
+When adding a folder, edit `en-US/folders.json`. Use the full directory path as its key, without a leading or trailing slash. For example, `"moderation/modules": { "label": "Modules", "icon": "layers", "order": 10 }` labels and styles a nested folder. Use `tone`, `tint` and `line` for hex accent, background and border colors. A nonnegative `order` sorts lower numbers first among siblings. A string such as `"Modules"` remains valid for a label alone. [English folder settings](https://github.com/filobot/docs/blob/docs-v2/en-US/folders.json)
+
+Weblate translates the label at the same path. Keep the English key when Weblate writes the translated label. All languages use the English icon, colors and order. The folder’s URL keeps its English path even when its label changes. [Folder translation settings](https://github.com/filobot/docs/blob/docs-v2/weblate/README.md#folder-labels-and-icons)
+
+Share an article with its language-neutral URL, such as `/reference/contributing/` for this page. The website remembers the reader’s language in a cookie, and the app uses its saved language preference. The static HTML is English when JavaScript is disabled.
+
+You can also propose changes to the site’s branding, link destinations, starting guide and main palette in `site.json`. For homepage and interface wording, edit `en-US/ui.json`. Keep full category paths as keys in `summaries` and site link IDs as keys in `links`. Weblate manages the translated wording in each locale’s `ui.json`. These files are in the public content repository, so you can propose edits from your browser. [Portal customization reference](https://github.com/filobot/docs/blob/docs-v2/docs/portal-settings.md) · [Site configuration](https://github.com/filobot/docs/blob/docs-v2/site.json) · [English interface](https://github.com/filobot/docs/blob/docs-v2/en-US/ui.json)
 
 ## Preview your change {#preview}
 
 Anyone can read the Markdown in the public content repository. To contribute in your browser, sign in to GitHub and open `en-US/` on the `docs-v2` branch. Open a guide and select the pencil to edit it, or use **Add file → Create new file** in the appropriate folder. Select **Preview** to check your headings, links and code blocks. Use **Commit changes** to save to a new branch. If you have no write access, GitHub offers a fork so you can propose the edit in a pull request. [Open the English guides on GitHub](https://github.com/filobot/docs/tree/docs-v2/en-US)
+
+GitHub runs **Check documentation** on the pull request. To check before submitting, run `python3 -I scripts/check_content.py` from the public content checkout with Python 3.9 or later. On Windows, use `py -3 -I scripts/check_content.py`. The check identifies the file that needs attention and requires no frontend access.
 
 If you have read access to the private frontend repository, you can also preview the article in the full Filo reader. Clone the two repositories side by side and create a content branch before editing. Use the Node.js version specified in `docs-frontend/.nvmrc`.
 
@@ -58,5 +66,5 @@ If you already have both checkouts, use your existing copies. Open the local URL
 ## Submit and translate {#submit}
 
 1. If you edited locally, push your branch to your fork or to `filobot/docs`. On GitHub, choose `docs-v2` as **base** and your branch as **compare**, then select **Create pull request**. Explain which task the change helps with and how you checked any commands or permissions. [Compare your branch with docs-v2](https://github.com/filobot/docs/compare/docs-v2...docs-v2)
-2. The English guide can publish as soon as the change is merged. A new guide displays in English on the Spanish route until its translation arrives. An existing guide keeps its last Spanish text in the meantime.
+2. The English guide can publish as soon as the change is merged. At the same article URL, a reader using Spanish sees English until the first translation arrives. An existing guide keeps its last Spanish text in the meantime.
 3. Use Weblate for Spanish revisions once the project component is connected. Its pull request returns the translated Markdown under `es-ES/` at the same relative path. Review the wording, code examples and section IDs before merging. [Weblate workflow for Filo](https://github.com/filobot/docs/blob/docs-v2/weblate/README.md)

@@ -1,21 +1,21 @@
-# Documentación de Filo
+# Filo documentation
 
-[Leer la documentación en docs.filo.gg](https://docs.filo.gg/)
+[Read the documentation at docs.filo.gg](https://docs.filo.gg/)
 
-Este repositorio contiene las guías que se leen en la web y en las aplicaciones de Filo. Los artículos se escriben en inglés estadounidense (`en-US`) y Weblate gestiona las traducciones al español de España (`es-ES`). El lector React Native y la compilación para Cloudflare Pages están en [filobot/docs-frontend](https://github.com/filobot/docs-frontend).
+This public repository supplies the guides and navigation for Filo’s web, Android and iOS readers. Write original documents and interface text in US English (`en-US`). Weblate manages translations in matching locale directories, including Spanish for Spain (`es-ES`). The language directories organize files in Git. All languages share one public URL for each article, such as `/moderation/reports/`. The web reader uses a language cookie, and the mobile apps use the reader’s saved preference. With JavaScript disabled, the static site serves English HTML. [Supported locales](locales.json)
 
-En `docs-v2`, cada idioma tiene su propia carpeta en la raíz y `locales.json` declara el idioma fuente y los idiomas disponibles. La rama `main` conserva la wiki histórica con sus guías, traducciones e imágenes originales. [Manifiesto de idiomas](locales.json) · [Wiki histórica en GitHub](https://github.com/filobot/docs/tree/main)
+The original Wiki.js guides are preserved under `legacy/`. English files sit directly inside that directory, Spanish files are under `legacy/es-ES/`, and Traditional Chinese files are under `legacy/zh-TW/`. The archive opens at `/legacy/` and an archived guide has an address such as `/legacy/modules/reports/`. Other Git editions use `/branches/<id>/…`. Their public article URLs also omit the locale. [Read the archive](https://docs.filo.gg/legacy/) · [Archive source](legacy/) · [Historical main branch](https://github.com/filobot/docs/tree/main)
 
-## Editar una guía
+## Contribute a guide
 
-Puedes seguir el proceso desde la elección del archivo hasta la revisión del PR en la [guía de contribución en español](es-ES/reference/contributing.md) o en su [original en inglés](en-US/reference/contributing.md).
+You can edit Markdown, navigation and settings in GitHub and propose a change through a fork and pull request. Read access to the private frontend is only needed for a local preview of the full reader. [Read the contribution guide](https://docs.filo.gg/reference/contributing/) · [English source](en-US/reference/contributing.md) · [Spanish translation file](es-ES/reference/contributing.md)
 
-1. Crea el original en `en-US/` de `docs-v2`, directamente en esa carpeta o dentro de las subcarpetas que necesites. Usa nombres en inglés para las rutas públicas y minúsculas, números y guiones para los archivos, por ejemplo `first-steps.md`. La ruta relativa completa identifica el artículo. Por eso pueden coexistir `moderation/modules/anti-spam/setup.md` y `moderation/modules/anti-raid/setup.md`. La traducción de la primera guía se guarda en `es-ES/moderation/modules/anti-spam/setup.md`. Para mostrar «Moderación» en el menú, edita `es-ES/folders.json`.
-2. Escribe el título como encabezado de nivel uno y el resumen en el primer párrafo. Las secciones pueden tener un identificador explícito, como `## Open the setup menu {#setup}`, para compartir el mismo enlace entre idiomas. El lector admite párrafos, listas, citas, código y tablas Markdown. [Ejemplo de guía](en-US/essentials/getting-started.md)
-3. Contrasta los comandos y permisos con el código del bot cuando adaptes un artículo de la wiki. Actualiza la tabla de fuentes si cambia el procedimiento o la referencia. [Fuentes y correcciones por guía](docs/wiki-sources.md)
-4. Abre un PR contra `docs-v2`. Una vez integrados los cambios, la publicación inglesa y la traducción avanzan en paralelo. Weblate devuelve el Markdown español en otro PR hacia esa misma rama. Se conserva la última edición española disponible y las guías nuevas se pueden leer en inglés mientras llega su traducción. [Configuración de Weblate](weblate/README.md)
+1. Find or create the English guide under `en-US/` on `docs-v2`. Use English directory names and a lowercase filename with hyphens, such as `first-steps.md`. The full relative path identifies the article, so `moderation/modules/anti-spam/setup.md` and `moderation/modules/anti-raid/setup.md` are distinct. Weblate writes the Spanish version at the same relative path under `es-ES/`.
+2. Start the article with a level-one heading and a summary paragraph. Add a stable section ID such as `## Open the setup menu {#setup}` and preserve it in translations. The reader supports headings, paragraphs, simple lists, blockquotes, fenced code and Markdown tables. [Example guide](en-US/essentials/getting-started.md)
+3. Check commands and permissions against the current bot implementation when adapting historical instructions. Update the source notes if a procedure or reference changes. [Sources and editorial decisions](docs/wiki-sources.md)
+4. Open a pull request against `docs-v2`. An English update can publish while Weblate prepares the translated Markdown. A new guide remains readable in English until its translation arrives. An existing guide keeps its last Spanish text in the meantime. [Weblate setup](weblate/README.md)
 
-Para asignar un icono al artículo, añade una cabecera YAML al principio del original inglés, antes del título. Las traducciones lo heredan de ese archivo. Puedes copiar un nombre de Lucide como `book-open` o usar `BookOpen`. Si falta o la versión instalada no lo reconoce, el lector usa `FileText`. [Catálogo de Lucide](https://lucide.dev/icons/)
+To set an article’s icon, put a YAML header before the English title. Translations inherit the icon from that file. Both `book-open` and `BookOpen` identify the same Lucide icon. A missing or unrecognized article icon uses `FileText`. [Browse Lucide icons](https://lucide.dev/icons/)
 
 ```yaml
 ---
@@ -23,27 +23,42 @@ icon: book-open
 ---
 ```
 
-## Traducir nombres de carpetas
+## Customize folders
 
-Edita la etiqueta inglesa en `en-US/folders.json`. La clave es la ruta real de la carpeta desde el directorio del idioma, con `/` entre niveles y sin barra inicial ni final. En `es-ES/folders.json`, conserva esa clave y traduce el valor. Cada etiqueta cambia el nombre que muestra el lector. Los archivos y las URL siguen usando la ruta original. [Carpetas en inglés](en-US/folders.json) · [Carpetas en español](es-ES/folders.json)
+In `en-US/folders.json`, use the actual directory path relative to the language root as the key. Keep all parent directories and omit leading and trailing slashes. The key stays the same in every language and forms part of the public URL. A simple string supplies a label. To add an icon, turn the value into an object and move the same text into `label`. [English folder settings](en-US/folders.json)
 
-La carpeta `moderation` y una subcarpeta de ejemplo, `moderation/modules`, tendrían estas etiquetas.
+For example, a `moderation/modules` directory can define a label, a Lucide icon, colors and its position among sibling directories. `tone` sets the accent color, `tint` the background and `line` the border. Use hex colors. `order` accepts a nonnegative integer, with lower numbers first.
 
-| Clave del JSON | Valor en inglés | Valor en español |
-| --- | --- | --- |
-| `moderation` | `Moderation` | `Moderación` |
-| `moderation/modules` | `Modules` | `Módulos` |
+```json
+{
+  "moderation": { "label": "Moderation", "icon": "shield-check" },
+  "moderation/modules": {
+    "label": "Modules",
+    "icon": "layers",
+    "tone": "#80559e",
+    "tint": "#f2eaf8",
+    "line": "#ddcde9",
+    "order": 10
+  }
+}
+```
 
-Si la etiqueta española falta o está vacía, el lector muestra la inglesa. Si tampoco hay etiqueta inglesa, usa el nombre integrado para las categorías superiores conocidas o el nombre físico de la carpeta, por ejemplo `modules`. Un PR integrado en `docs-v2` que cambie estos JSON activa la misma publicación que una edición Markdown. [Configurar la traducción de carpetas en Weblate](weblate/README.md#nombres-de-carpetas)
+Weblate translates the `label` at the same path. The Spanish file uses that same directory key with its translated label. The English source supplies the icon, colors and order for all languages. A missing or empty translated label falls back to English, then to the built-in label for a known top-level category or the directory name. Existing string-only folder maps remain readable. [Spanish folder labels](es-ES/folders.json) · [Folder component in Weblate](weblate/README.md#folder-labels-and-icons)
 
-## Ver el resultado en local
+## Customize the site and interface
 
-Coloca los directorios `docs` y `docs-frontend` bajo la misma carpeta y selecciona `docs-v2` en el checkout editorial. Desde `docs-frontend`, activa la versión de Node.js indicada en `.nvmrc` y ejecuta `npm ci` y `npm run dev`. [Instrucciones del frontend](https://github.com/filobot/docs-frontend#readme)
+Edit `site.json` for site branding, links, the starting guide and the main color palette. Edit `en-US/ui.json` for English homepage and interface text. In that file, `summaries` uses each category’s full directory path and `links` uses the link ID defined in `site.json`. Keep those keys stable. Weblate writes the translated interface text to `es-ES/ui.json` and the corresponding directories for other languages. You can propose all of these changes through a pull request here. [Portal customization reference](docs/portal-settings.md) · [Site settings](site.json) · [English interface](en-US/ui.json) · [Interface component in Weblate](weblate/README.md#interface-text)
 
-## Publicar los cambios de contenido
+## Preview an edit
 
-1. En **Cloudflare → Workers & Pages**, abre el proyecto Pages vinculado a `filobot/docs-frontend`. En **Settings → Build → Add deploy hook**, asígnale un nombre como `docs-content`, selecciona `main` como **Branch to build** y copia la URL que genera Pages. [Deploy hooks de Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/deploy-hooks/)
-2. En **filobot/docs → Settings → Secrets and variables → Actions → Repository secrets**, selecciona **New repository secret**. Escribe `PAGES_DEPLOY_HOOK_URL` en **Name**, pega la URL completa en **Secret** y pulsa **Add secret**. Quien tenga esa URL puede iniciar compilaciones. [Secretos de Actions de filobot/docs](https://github.com/filobot/docs/settings/secrets/actions)
-3. Integra un cambio en una guía de `en-US/` o `es-ES/` de `docs-v2` o reejecuta un run de **Rebuild documentation** de esa rama de los últimos 30 días con **Re-run all jobs**. Abre el resumen del nuevo intento en **Actions**. El mensaje `Cloudflare Pages accepted the request` confirma la recepción y `Publication skipped` indica que falta el secreto. En **Pages → Deployments**, comprueba que la compilación de `main` termina correctamente y abre el artículo publicado. [Historial de ejecuciones](https://github.com/filobot/docs/actions) · [Reejecuciones de GitHub Actions](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/re-running-workflows-and-jobs)
+Use the **Preview** tab in GitHub’s Markdown editor to check the text, code blocks and headings. For a full local preview with access to `filobot/docs-frontend`, place the `docs` and `docs-frontend` checkouts side by side. Start a content branch from `docs-v2`. In `docs-frontend`, use the Node.js version in `.nvmrc`, run `npm ci` followed by `npm run dev`, and open the address shown by Vite. Select your content branch in the version menu. [Frontend setup](https://github.com/filobot/docs-frontend#run-locally)
 
-Los cambios integrados en `docs-v2` en las guías, los archivos `folders.json` o el manifiesto `locales.json` solicitan una compilación del frontend. Esto incluye los PR de traducción de Weblate. El workflow también admite otras ramas `docs-v*` y `main` si contienen este workflow y usan el mismo formato editorial. La `main` histórica carece de él, así que para reflejar una edición de la wiki histórica puedes solicitar una compilación desde Pages.
+Pull requests targeting `main` or `docs-v*` can run **Check documentation**. It checks locale declarations, modern article titles and summaries, local article and section links, folder metadata, UI value types, site settings and referenced PNG assets. The historical wiki retains its original Markdown conventions. To run the same check in the public repository, use Python 3.9 or later and run `python3 -I scripts/check_content.py` from its root (`py -3 -I scripts/check_content.py` on Windows). The check uses the Python standard library. [Editorial check](scripts/check_content.py)
+
+## Publish content changes
+
+1. In **Cloudflare → Workers & Pages**, open the Pages project connected to `filobot/docs-frontend`. Go to **Settings → Build → Add deploy hook**, give the hook a name such as `docs-content`, choose `main` as **Branch to build** and copy the generated URL. [Cloudflare Pages deploy hooks](https://developers.cloudflare.com/pages/configuration/deploy-hooks/)
+2. In **filobot/docs → Settings → Secrets and variables → Actions → Repository secrets**, choose **New repository secret**. Set **Name** to `PAGES_DEPLOY_HOOK_URL`, paste the complete URL under **Secret** and save. Anyone with this URL can request a build. [Repository secrets](https://github.com/filobot/docs/settings/secrets/actions)
+3. Merge an editorial change into `docs-v2`, or select a **Rebuild documentation** run from that branch in the past 30 days and choose **Re-run all jobs**. Open the new run summary in Actions. The message `Cloudflare Pages accepted the request` confirms receipt. `Publication skipped` means the repository secret is missing. In **Pages → Deployments**, check that the `main` build finished successfully and open the published page. [Workflow history](https://github.com/filobot/docs/actions) · [Rerun a GitHub Actions workflow](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/re-running-workflows-and-jobs)
+
+The workflow requests a frontend build when a matching content or configuration change is merged, including Weblate translation pull requests. Other `docs-v*` branches and `main` can publish changes when they contain this workflow. For an edit to the historical wiki on `main`, request a build in Pages. [Publication workflow](.github/workflows/rebuild-documentation.yml)
