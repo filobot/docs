@@ -1,5 +1,7 @@
 # Documentación de Filo
 
+[Leer la documentación en docs.filo.gg](https://docs.filo.gg/)
+
 Este repositorio contiene las guías que se leen en la web y en las aplicaciones de Filo. Los artículos se escriben en inglés estadounidense (`en-US`) y Weblate gestiona las traducciones al español de España (`es-ES`). El lector React Native y la compilación para Cloudflare Pages están en [filobot/docs-frontend](https://github.com/filobot/docs-frontend).
 
 La rama `docs-v2` reúne esta edición bajo `content/`. En `main` se conserva la wiki histórica, con sus carpetas originales de módulos, idiomas e imágenes.
