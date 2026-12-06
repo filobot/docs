@@ -63,7 +63,7 @@ You can also propose changes to the site’s branding, link destinations, starti
 
 ## Preview your change {#preview}
 
-Anyone can read the Markdown in the public content repository. To contribute in your browser, sign in to GitHub and open `en-US/` on the target branch, such as `docs-v2`. Open a guide and select the pencil to edit it, or use **Add file → Create new file** in the appropriate folder. Select **Preview** to check your headings, links and code blocks. Use **Commit changes** to save to a new branch. If you have no write access, GitHub offers a fork so you can propose the edit in a pull request. [Open the English guides on GitHub](https://github.com/filobot/docs/tree/docs-v2/en-US)
+To edit the guide you are reading, select **Edit on GitHub** in the article header. The editor opens the Markdown file in the selected branch. For a change to the English original, choose English in the reader first. You can also sign in to GitHub, open `en-US/` on your target branch and select the pencil on a guide or **Add file → Create new file** in the appropriate folder. Select **Preview** to check your headings, links and code blocks. Use **Commit changes** to save to a new branch. If you have no write access, GitHub offers a fork so you can propose the edit in a pull request. [Open the English guides on GitHub](https://github.com/filobot/docs/tree/docs-v2/en-US)
 
 GitHub runs **Check documentation** on the pull request. To check before submitting, run `python3 -I scripts/check_content.py` from the public content checkout with Python 3.9 or later. On Windows, use `py -3 -I scripts/check_content.py`. The check identifies the file that needs attention and requires no frontend access.
 

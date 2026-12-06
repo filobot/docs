@@ -4,7 +4,7 @@ Open a pull request against the branch you want to update, such as `docs-v2`. Th
 
 | What you want to change | File to edit |
 | --- | --- |
-| Site name, header repository link, featured guide, external menu links, artwork or palette | [site.json](../site.json) |
+| Site name, featured guide, external menu links, artwork or palette | [site.json](../site.json) |
 | Homepage title, introduction, buttons, interface text, link labels or category summaries | [en-US/ui.json](../en-US/ui.json) |
 | Folder names, icons, category colors and sibling order | [en-US/folders.json](../en-US/folders.json) |
 | A guide's content, title, summary or icon | Its Markdown file under [en-US](../en-US/) |
@@ -17,7 +17,8 @@ The homepage shows up to five recently updated guides from the selected branch a
 - `name` sets the portal name. `startPage` is the full path of the homepage's featured guide, such as `essentials/getting-started`, without a locale or `.md` extension.
 - `assets.logo`, `assets.hero` and `assets.favicon` reference PNG files under [assets](../assets/). Replace an image there or change its path. Mobile readers refresh the logo and cover with their offline catalog. The browser uses the favicon for its tab.
 - `theme` accepts three- or six-digit hexadecimal colors. `ink` and `text` control primary text, `muted` and `faint` secondary text, `blue` the accent, `line` borders, `rail` the navigation background, `pale` highlighted backgrounds and `white` light surfaces.
-- `links` is an ordered list. Each entry has a stable `id`, a default English `label`, an HTTPS `href` and a Lucide `icon`. Use the same ID under `links` in the locale's `ui.json` for an editable or translated label. An empty list hides these links. Set `githubUrl` to an empty string to hide the separate repository button.
+- `links` is an ordered list. Each entry has a stable `id`, a default English `label`, an HTTPS `href` and a Lucide `icon`. Use the same ID under `links` in the locale's `ui.json` for an editable or translated label. An empty list hides these links.
+- **Edit on GitHub** opens the displayed article’s Markdown in the selected branch, including its English source when a translation is missing. Set `editOnGitHub` in a locale’s `ui.json` to customize the button text. An empty `githubUrl` in `site.json` hides the shortcut for that branch.
 
 ## Add a subcategory
 
