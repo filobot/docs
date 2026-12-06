@@ -1,7 +1,7 @@
 {
-  "name": "Filo Docs",
+  "name": "Filo",
   "startPage": "essentials/getting-started",
-  "githubUrl": "https://github.com/filobot",
+  "githubUrl": "https://github.com/filobot/docs",
   "links": [
     {
       "id": "website",
