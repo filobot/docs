@@ -129,6 +129,23 @@ def site_settings(root, data, known_pages):
     return link_ids
 
 
+def social_settings(data):
+    require(not data.keys() - {"siteName", "account", "image", "imageAlt", "color"}, "unknown social setting")
+    for key in ("siteName", "imageAlt"):
+        if key in data:
+            require(nonempty(data[key]) and not any(unicodedata.category(c) in {"Cc", "Zl", "Zp"} for c in data[key]),
+                    f"{key}: expected a single-line label")
+    if "account" in data:
+        require(isinstance(data["account"], str) and re.fullmatch(r"@[a-zA-Z0-9_]{1,15}", data["account"]),
+                "account: expected a handle such as @FiloDiscord")
+    if "image" in data:
+        require(isinstance(data["image"], str) and not re.search(r"[\\\s]", data["image"]) and https_url(data["image"]),
+                "image: expected an absolute HTTPS image URL without credentials")
+    if "color" in data:
+        require(isinstance(data["color"], str) and re.fullmatch(r"#[a-fA-F0-9]{6}", data["color"]),
+                "color: expected #RRGGBB")
+
+
 def ui_file(data):
     for key, item in data.items():
         if key in {"groups", "summaries", "links"}:
@@ -270,6 +287,13 @@ def check(root):
     for locale, entries in pages.items():
         require(not entries.keys() - original.keys(), f"{locale}/: translation without a matching en-US guide")
         article_links(locale, original, entries)
+    social = inside(root, root / "social.json")
+    if social.exists():
+        settings = read_object(root, social)
+        try:
+            social_settings(settings)
+        except ValueError as exc:
+            raise ValueError(f"social.json: {exc}") from exc
     site = inside(root, root / "site.json")
     if site.exists():
         try:

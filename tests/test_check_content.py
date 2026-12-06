@@ -55,6 +55,18 @@ class EditorialChecks(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("missing.png", result.stderr)
 
+    def test_social_cards_accept_partial_settings_and_report_invalid_fields(self):
+        self.put("social.json", {"siteName": "Filo", "account": "@FiloDiscord", "color": "#67B5E6"})
+        result = self.run_check()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for field, value in [("image", "https://name:password@cdn.example.org/picture.png"),
+                             ("account", "FiloDiscord"), ("imageAlt", ""), ("color", "#abc"), ("unknown", "value")]:
+            with self.subTest(field=field):
+                self.put("social.json", {field: value})
+                result = self.run_check()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("social.json", result.stderr)
+
     def test_invalid_markup_and_navigation(self):
         file = "en-US/introduction.md"
         for text, error in [

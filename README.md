@@ -51,6 +51,8 @@ Weblate translates the `label` at the same path. The Spanish file uses that same
 
 Edit `site.json` for site branding, links, the starting guide and the main color palette. Edit `en-US/ui.json` for English homepage and interface text. In that file, `summaries` uses each category’s full directory path and `links` uses the link ID defined in `site.json`. Keep those keys stable. Weblate writes the translated interface text to `es-ES/ui.json` and the corresponding directories for other languages. You can propose all of these changes through a pull request here. [Portal customization reference](docs/portal-settings.md) · [Site settings](site.json) · [English interface](en-US/ui.json) · [Interface component in Weblate](weblate/README.md#interface-text)
 
+To change the publisher name, account, artwork or accent used when sharing a link, edit the branch’s social settings. [Social preview settings](docs/portal-settings.md#social-previews) · [Current values](social.json)
+
 ## Preview an edit
 
 Use the **Preview** tab in GitHub’s Markdown editor to check the text, code blocks and headings.

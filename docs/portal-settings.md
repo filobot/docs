@@ -5,6 +5,7 @@ Open a pull request against the branch you want to update, such as `docs-v2`. Th
 | What you want to change | File to edit |
 | --- | --- |
 | Site name, featured guide, external menu links, artwork or palette | [site.json](../site.json) |
+| Publisher name, social account, share image and card color | [social.json](../social.json) |
 | Homepage title, introduction, buttons, interface text, link labels or category summaries | [en-US/ui.json](../en-US/ui.json) |
 | Folder names, icons, category colors and sibling order | [en-US/folders.json](../en-US/folders.json) |
 | A guide's content, title, summary or icon | Its Markdown file under [en-US](../en-US/) |
@@ -20,6 +21,20 @@ The homepage shows up to five recently updated guides from the selected branch a
 - `links` is an ordered list. Each entry has a stable `id`, a default English `label`, an HTTPS `href` and a Lucide `icon`. Use the same ID under `links` in the locale's `ui.json` for an editable or translated label. An empty list hides these links.
 - The install notice uses `installApp` and `installSafari`. Customize the version footer with `platformVersion` and the update dialog with `updateTitle`, `updateMessage`, `updateNow`, `updateLater` and `updateFailed`. Edit the English strings in `en-US/ui.json` and translate them through Weblate.
 - **Edit on GitHub** opens the English source Markdown on the selected branch, in every interface language. Translations are maintained in Weblate. Set `editOnGitHub` in a locale’s `ui.json` to customize the button text. An empty `githubUrl` in `site.json` hides the shortcut for that branch.
+
+## Social previews
+
+Edit `social.json` in the root of the branch to customize its shared links. Each setting is optional. Branches without this file use Filo’s publisher identity.
+
+| Setting | What to enter |
+| --- | --- |
+| `siteName` | Publisher name, such as `Filobot`. |
+| `account` | The publisher’s X handle, including the leading `@`. |
+| `image` | An absolute HTTPS URL for a publicly accessible image. A square image works well in the compact preview. |
+| `imageAlt` | A short, single-line description of the image for people who cannot see it. Update this when replacing the artwork. |
+| `color` | A six-digit hex color for platforms that display an accent, such as `#67B5E6`. |
+
+The guide’s title and opening summary supply the text for its preview. Edit the English guide to change those words and use Weblate for its translations.
 
 ## Add a subcategory
 
