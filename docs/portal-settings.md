@@ -12,6 +12,8 @@ Open a pull request against the branch you want to update, such as `docs-v2`. Th
 
 ## Brand and navigation
 
+The homepage shows up to five recently updated guides from the selected branch and language. Git supplies the update time for each original and its translation. Edit `recentArticles` in the locale’s `ui.json` to change the section title and `noRecentArticles` for the text shown when dates are unavailable. The language picker displays each locale’s `name` from `locales.json`, such as `Español` for `es-ES`. [English interface settings](../en-US/ui.json) · [Published languages](../locales.json)
+
 - `name` sets the portal name. `startPage` is the full path of the homepage's featured guide, such as `essentials/getting-started`, without a locale or `.md` extension.
 - `assets.logo`, `assets.hero` and `assets.favicon` reference PNG files under [assets](../assets/). Replace an image there or change its path. Mobile readers refresh the logo and cover with their offline catalog. The browser uses the favicon for its tab.
 - `theme` accepts three- or six-digit hexadecimal colors. `ink` and `text` control primary text, `muted` and `faint` secondary text, `blue` the accent, `line` borders, `rail` the navigation background, `pale` highlighted backgrounds and `white` light surfaces.
@@ -35,8 +37,8 @@ Create a guide under the new directory, then add a key for the **full folder pat
 }
 ```
 
-The icon, priority and colors come from the English file in every language. Lower priorities appear first among siblings. The top-level URL segment `branches` is reserved for the branch selector. A label can also be a plain string. To describe a homepage category, add its path and description under `summaries` in `en-US/ui.json`. [Choose a Lucide icon](https://lucide.dev/icons/)
+The icon, priority and colors come from the English file in every language. Lower priorities appear first among siblings. The top-level URL segment `branches` is reserved for older bookmarks. A label can also be a plain string. To describe a homepage category, add its path and description under `summaries` in `en-US/ui.json`. [Choose a Lucide icon](https://lucide.dev/icons/)
 
 ## Publish a translation
 
-Weblate writes translated interface strings, visible folder labels and guides into the matching locale directory. Keep source keys, paths, icon identifiers and section IDs stable. The language selector changes the text at the same address. A link such as `/branches/b-ZG9jcy12Mg/moderation/reports/` on `docs-v2` while `main` is the default opens in the recipient's selected language. [Contribution guide](../en-US/reference/contributing.md) · [Weblate setup](../weblate/README.md)
+Weblate writes translated interface strings, visible folder labels and guides into the matching locale directory. Keep source keys, paths, icon identifiers and section IDs stable. A shared link such as `/moderation/reports/` opens in the recipient’s selected branch and language. Tell the reader which branch to choose when the guide belongs only to that edition. Older bookmarks with a valid branch ID select that branch and switch to the clean article address. [Contribution guide](../en-US/reference/contributing.md) · [Weblate setup](../weblate/README.md)

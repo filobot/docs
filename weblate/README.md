@@ -72,7 +72,7 @@ Update an English sentence and merge it into `docs-v2`. Open the translation pul
 
 ## What readers see
 
-- All locales share the same public article URL. At `/branches/b-ZG9jcy12Mg/reference/contributing/` on `docs-v2`, for example, the web reader uses its language cookie and the mobile reader uses its saved preference. Without JavaScript, the static HTML is English. Locale directories such as `en-US/` and `es-ES/` are Git paths.
+- Branches and languages share the same public article URL. To preview the contribution guide, select `docs-v2` and open `/reference/contributing/`. A shared link uses the recipient’s branch and language preferences. Locale directories such as `en-US/` and `es-ES/` are Git paths.
 - Until a new translation arrives, the reader displays the English guide with a language notice. When an English article changes, readers using Spanish keep seeing the last published translation until its update is merged. Weblate tracks which individual units need attention.
 - An empty or invalid translated article falls back to the full English version. The build log identifies formatting errors in translations.
 - Android and iOS bundle an offline edition. On launch, the reader displays its local copy and checks `https://docs.filo.gg/editions.v2.json` for updates. To use another deployment, set `EXPO_PUBLIC_DOCS_CATALOG_URL` to that index’s HTTPS URL. [Mobile catalog](https://github.com/filobot/docs-frontend#readme)

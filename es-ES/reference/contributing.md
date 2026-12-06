@@ -28,13 +28,28 @@ Elige un icono de Lucide por su nombre, por ejemplo `shield-check` o `ShieldChec
 
 Puedes usar párrafos, listas sencillas, citas, bloques de código y tablas Markdown. Asigna a las secciones identificadores únicos como `{#check-channel}` y consérvalos al traducir. Para enlazar otras guías, usa rutas relativas y añade el identificador de sección cuando haga falta. Desde esta página, `../essentials/getting-started.md#invite` lleva a los pasos para invitar al bot. [Invitar a Filo](../essentials/getting-started.md#invite)
 
+## Enlaces y avisos {#links-and-callouts}
+
+Escribe un enlace externo como `[Web de Filo](https://filo.gg/)`. El lector muestra el texto como un enlace pulsable. Usa una ruta relativa como `[Invitar a Filo](../essentials/getting-started.md#invite)` para abrir otra guía en la rama y el idioma que esté leyendo la persona.
+
+Una línea que empieza por `>` crea una nota informativa. Para cambiar el tipo, escribe `[!WARN]`, `[!DANGER]`, `[!SUCCESS]`, `[!TIP]` o `[!IMPORTANT]` en la primera línea de la cita. Conserva el marcador en inglés al traducir y empieza cada línea siguiente del aviso con `>`.
+
+```markdown
+> [!WARN]
+> Revisa la guía en inglés y sus traducciones antes de eliminar una sección.
+> Actualiza los enlaces a esa sección en el mismo PR.
+```
+
+> [!TIP]
+> Abre la [web de Filo](https://filo.gg/) desde la vista previa para comprobar un enlace externo.
+
 ## Personaliza las carpetas y la navegación {#folders}
 
 Cuando añadas una carpeta, edita `en-US/folders.json`. Usa su ruta completa como clave, sin barras al principio ni al final. Por ejemplo, `"moderation/modules": { "label": "Modules", "icon": "layers", "order": 10 }` configura el nombre y el aspecto de una subcarpeta. Puedes indicar los colores de acento, fondo y borde en hexadecimal mediante `tone`, `tint` y `line`. El campo `order` admite enteros a partir de cero. Las carpetas hermanas con un número menor aparecen primero. Una cadena como `"Modules"` sigue siendo válida cuando solo se necesita una etiqueta. [Configuración de carpetas en inglés](https://github.com/filobot/docs/blob/docs-v2/en-US/folders.json)
 
 Weblate traduce la etiqueta de esa misma ruta. La entrada española del ejemplo es `"moderation/modules": { "label": "Módulos" }`. Todos los idiomas toman el icono, los colores y el orden del original inglés. La URL conserva la ruta inglesa aunque se traduzca el nombre de la carpeta. [Configuración de traducciones para carpetas](https://github.com/filobot/docs/blob/docs-v2/weblate/README.md#folder-labels-and-icons)
 
-Copia la URL del artículo en la rama que quieras compartir. Por ejemplo, mientras `main` sea la rama predeterminada de GitHub, esta guía de `docs-v2` se abre en `/branches/b-ZG9jcy12Mg/reference/contributing/`. Cada persona puede elegir el idioma en esa misma dirección. La web guarda la rama y el idioma en cookies independientes. Un enlace con rama explícita abre esa rama. Sin JavaScript se sirve el HTML estático en inglés.
+Comparte la ruta del artículo, por ejemplo `/reference/contributing/`. El enlace se abre en la rama y el idioma que haya elegido quien lo recibe. Si la guía solo existe en `docs-v2`, indica que hay que seleccionar esa rama antes de abrir el enlace. La web recuerda ambas preferencias en cookies independientes. Los marcadores antiguos con un identificador de rama válido seleccionan esa rama y pasan a la URL limpia del artículo.
 
 Las guías de la wiki de esta rama son artículos dentro de `en-US/legacy/`. Sus versiones en español y chino tradicional están en `es-ES/legacy/` y `zh-TW/legacy/`. Para consultarlas, selecciona esta rama y abre la categoría de documentación histórica. [Guía histórica de informes](../legacy/modules/reports.md)
 

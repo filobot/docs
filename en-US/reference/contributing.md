@@ -32,13 +32,28 @@ Choose a Lucide icon by its name, for example `shield-check` or `ShieldCheck`. S
 
 Use paragraphs, simple lists, quotes, fenced code blocks and Markdown tables. Give sections distinct IDs such as `{#check-channel}` and keep those IDs when translating. Link to other guides with relative paths and, when needed, a section ID. From this page, `../essentials/getting-started.md#invite` opens the invitation steps. [Invite Filo](../essentials/getting-started.md#invite)
 
+## Links and callouts {#links-and-callouts}
+
+Write an external link as `[Filo website](https://filo.gg/)`. The reader displays the label as a clickable link. Use a relative destination such as `[Invite Filo](../essentials/getting-started.md#invite)` to open another guide in the reader’s current branch and language.
+
+A line starting with `>` creates an informational note. To choose another type, put `[!WARN]`, `[!DANGER]`, `[!SUCCESS]`, `[!TIP]` or `[!IMPORTANT]` on the first quoted line. Keep the marker in English when translating. Prefix each following line of the note with `>`.
+
+```markdown
+> [!WARN]
+> Check the English guide and its translations before removing a section.
+> Update any links pointing to that section in the same pull request.
+```
+
+> [!TIP]
+> Open the [Filo website](https://filo.gg/) from the preview to check an external link.
+
 ## Customize folders and navigation {#folders}
 
 When adding a folder, edit `en-US/folders.json`. Use the full directory path as its key, without a leading or trailing slash. For example, `"moderation/modules": { "label": "Modules", "icon": "layers", "order": 10 }` labels and styles a nested folder. Use `tone`, `tint` and `line` for hex accent, background and border colors. A nonnegative `order` sorts lower numbers first among siblings. A string such as `"Modules"` remains valid for a label alone. [English folder settings](https://github.com/filobot/docs/blob/docs-v2/en-US/folders.json)
 
 Weblate translates the label at the same path. Keep the English key when Weblate writes the translated label. All languages use the English icon, colors and order. The folder’s URL keeps its English path even when its label changes. [Folder translation settings](https://github.com/filobot/docs/blob/docs-v2/weblate/README.md#folder-labels-and-icons)
 
-Copy the article URL from the branch you want to share. For example, on `docs-v2` this guide opens at `/branches/b-ZG9jcy12Mg/reference/contributing/` while `main` is the GitHub default. Readers can choose a language at the same address. The website stores its language and branch preferences in separate cookies. An explicit branch link takes precedence over a previously selected branch. With JavaScript disabled, the static HTML is English.
+Share the article path, for example `/reference/contributing/`. It opens in the recipient’s selected branch and language. For a guide published only on `docs-v2`, ask the recipient to select that branch before opening the link. The website remembers these choices in separate cookies. Older bookmarks containing a valid branch ID select that branch and reopen at the clean article URL.
 
 The original wiki guides in this branch are ordinary articles inside `en-US/legacy/`. The matching Spanish and Traditional Chinese versions use `es-ES/legacy/` and `zh-TW/legacy/`. Choose this branch and open the Legacy category to browse them. [Archived reports guide](../legacy/modules/reports.md)
 
