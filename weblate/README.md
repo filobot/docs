@@ -1,6 +1,6 @@
 # Weblate and GitHub
 
-US English is the editorial source. Write guides, folder labels and interface text under `en-US/` on the `docs-v2` branch of `filobot/docs`. Weblate manages translations and returns them to the same relative paths under each target locale, such as `es-ES/` and `zh-TW/`. To maintain a different Git branch independently, configure its own repository-owning component and matching linked components. The frontend builds the published files into the reader and search index.
+US English is the editorial source. Write guides, folder labels and interface text under `en-US/` on the `docs-v2` branch of `filobot/docs`. Weblate manages translations and returns them to the same relative paths under each target locale, such as `es-ES/` and `zh-TW/`. To maintain a different Git branch independently, configure its own repository-owning component and matching linked components. Published guides appear in the documentation and its search results.
 
 ## Connect the documentation project
 
@@ -8,7 +8,7 @@ US English is the editorial source. Write guides, folder labels and interface te
 2. Create the initial `getting-started` component with the settings below. Add Spanish (Spain) and Traditional Chinese (Taiwan) as target languages. The existing wiki translations share identical paths below `es-ES/legacy/` and `zh-TW/legacy/`. The locale directory names come from Filo’s website manifest. [Filo website locales](https://github.com/filobot/translate/blob/892f369363b3504d3d91e6c8c4713d85c63b80e5/manifest.json)
 3. On the component that owns the repository, install **Component discovery** using `discovery.json`, or edit the existing add-on. The instance must support **Define the file mask** for discovery from English sources alone. Check the preview and confirm the masks. Install **Add missing languages** to make the project’s target languages available to newly discovered guides. [Discovery configuration](discovery.json) · [Source-file discovery](https://docs.weblate.org/en/latest/admin/addons.html#discovering-components-without-translation-files) · [Language synchronization](https://docs.weblate.org/en/latest/admin/addons.html#add-missing-languages)
 4. Configure the machine translation service the team will use. For **Automatic translation**, choose **Machine translation**, select that service, use the query `state:empty OR is:needs-editing` and choose **Add as translation**. Apply the read-only rules for nonlinguistic folder settings described below before enabling automatic translation on that component. Review the Spanish wording in the resulting pull request. [Automatic translation](https://docs.weblate.org/en/latest/admin/addons.html#automatic-translation)
-5. After merging an English or translated change, check that the repository webhook requests a production build of `filobot/docs-frontend`. [Publishing instructions](../README.md#publish-content-changes)
+5. After merging an English or translated change, check that the repository webhook publishes the updated guides. [Publishing instructions](../README.md#publish-content-changes)
 
 | Initial component setting | Value |
 | --- | --- |
@@ -68,11 +68,10 @@ The discovery capture `component` holds the entire path below `en-US/` without t
 | `moderation/first-steps/setup.md` | `*/moderation/first-steps/setup.md` |
 | `music/setup.md` | `*/music/setup.md` |
 
-Update an English sentence and merge it into `docs-v2`. Open the translation pull request and verify that it updates the same guide under `es-ES/`. Check the wording, code blocks and section IDs. For example, the English and Spanish versions of `## Open the setup menu {#setup}` must keep the `setup` anchor. Contributors can use GitHub’s **Preview** tab. With frontend access, `npm run dev` runs the full reader and `npm test` covers new guides, translations and subsequent English edits. [Contributor guide](../en-US/reference/contributing.md)
+Update an English sentence and merge it into `docs-v2`. Open the translation pull request and verify that it updates the same guide under `es-ES/`. Check the wording, code blocks and section IDs. For example, the English and Spanish versions of `## Open the setup menu {#setup}` must keep the `setup` anchor. Contributors can use GitHub’s **Preview** tab. [Contributor guide](../en-US/reference/contributing.md)
 
 ## What readers see
 
 - Branches and languages share the same public article URL. To preview the contribution guide, select `docs-v2` and open `/reference/contributing/`. A shared link uses the recipient’s branch and language preferences. Locale directories such as `en-US/` and `es-ES/` are Git paths.
 - Until a new translation arrives, the reader displays the English guide with a language notice. When an English article changes, readers using Spanish keep seeing the last published translation until its update is merged. Weblate tracks which individual units need attention.
 - An empty or invalid translated article falls back to the full English version. The build log identifies formatting errors in translations.
-- Android and iOS bundle an offline edition. On launch, the reader displays its local copy and checks `https://docs.filo.gg/editions.v2.json` for updates. To use another deployment, set `EXPO_PUBLIC_DOCS_CATALOG_URL` to that index’s HTTPS URL. [Mobile catalog](https://github.com/filobot/docs-frontend#readme)

@@ -1,6 +1,6 @@
 # Customize the documentation portal
 
-Open a pull request against the branch you want to update, such as `docs-v2`. The repository’s webhook requests a static build when a change to the configuration, artwork, interface text or guides is merged. Each branch carries its own settings and images in the catalog the web and mobile readers use.
+Open a pull request against the branch you want to update, such as `docs-v2`. The repository’s webhook requests a static build when a change to the configuration, artwork, interface text or guides is merged. Each branch has its own settings and images.
 
 | What you want to change | File to edit |
 | --- | --- |
@@ -15,10 +15,11 @@ Open a pull request against the branch you want to update, such as `docs-v2`. Th
 The homepage shows up to five recently updated guides from the selected branch and language. Git supplies the update time for each original and its translation. Edit `recentArticles` in the locale’s `ui.json` to change the section title and `noRecentArticles` for the text shown when dates are unavailable. The language picker displays each locale’s `name` from `locales.json`, such as `Español` for `es-ES`. [English interface settings](../en-US/ui.json) · [Published languages](../locales.json)
 
 - `name` sets the portal name. `startPage` is the full path of the homepage's featured guide, such as `essentials/getting-started`, without a locale or `.md` extension.
-- `assets.logo`, `assets.hero` and `assets.favicon` reference PNG files under [assets](../assets/). Replace an image there or change its path. Mobile readers refresh the logo and cover with their offline catalog. The browser uses the favicon for its tab.
+- `assets.logo`, `assets.hero` and `assets.favicon` reference PNG files under [assets](../assets/). Replace an image there or change its path. The browser uses the favicon for its tab.
 - `theme` accepts three- or six-digit hexadecimal colors. `ink` and `text` control primary text, `muted` and `faint` secondary text, `blue` the accent, `line` borders, `rail` the navigation background, `pale` highlighted backgrounds and `white` light surfaces.
 - `links` is an ordered list. Each entry has a stable `id`, a default English `label`, an HTTPS `href` and a Lucide `icon`. Use the same ID under `links` in the locale's `ui.json` for an editable or translated label. An empty list hides these links.
-- **Edit on GitHub** opens the displayed article’s Markdown in the selected branch, including its English source when a translation is missing. Set `editOnGitHub` in a locale’s `ui.json` to customize the button text. An empty `githubUrl` in `site.json` hides the shortcut for that branch.
+- The install notice uses `installApp` and `installSafari`. Customize the version footer with `platformVersion` and the update dialog with `updateTitle`, `updateMessage`, `updateNow`, `updateLater` and `updateFailed`. Edit the English strings in `en-US/ui.json` and translate them through Weblate.
+- **Edit on GitHub** opens the English source Markdown on the selected branch, in every interface language. Translations are maintained in Weblate. Set `editOnGitHub` in a locale’s `ui.json` to customize the button text. An empty `githubUrl` in `site.json` hides the shortcut for that branch.
 
 ## Add a subcategory
 

@@ -59,24 +59,9 @@ También puedes proponer cambios en la identidad visual, el destino de los enlac
 
 ## Previsualiza el cambio {#preview}
 
-Para editar la guía que estás leyendo, pulsa **Editar en GitHub** en la cabecera del artículo. Se abrirá el Markdown en la rama seleccionada. Si quieres modificar el original en inglés, elige primero ese idioma en el lector. También puedes iniciar sesión en GitHub, abrir `en-US/` en la rama que quieras editar y pulsar el lápiz de una guía o **Add file → Create new file** en la carpeta correspondiente. Revisa los títulos, enlaces y bloques de código en la pestaña **Preview**. Pulsa **Commit changes** para guardar en una rama nueva. Si careces de permisos de escritura, GitHub te ofrece crear un fork para proponer el cambio en una pull request. [Abrir las guías en GitHub](https://github.com/filobot/docs/tree/docs-v2/en-US)
+Para editar la guía que estás leyendo, pulsa **Editar en GitHub** en la cabecera del artículo. Se abrirá el Markdown en la rama seleccionada. También puedes iniciar sesión en GitHub, abrir `en-US/` en la rama que quieras editar y pulsar el lápiz de una guía o **Add file → Create new file** en la carpeta correspondiente. Revisa los títulos, enlaces y bloques de código en la pestaña **Preview**. Pulsa **Commit changes** para guardar en una rama nueva. Si careces de permisos de escritura, GitHub te ofrece crear un fork para proponer el cambio en una pull request. [Abrir las guías en GitHub](https://github.com/filobot/docs/tree/docs-v2/en-US)
 
-GitHub ejecuta **Check documentation** en la pull request. Si quieres comprobarla antes, ejecuta `python3 -I scripts/check_content.py` desde el repositorio público con Python 3.9 o posterior. En Windows, usa `py -3 -I scripts/check_content.py`. La comprobación indica qué archivo necesita atención y funciona sin acceso al frontend.
-
-Si tienes acceso de lectura al repositorio privado del frontend, también puedes previsualizar el artículo en el lector completo de Filo. Clona los dos repositorios uno al lado del otro y crea una rama de contenido antes de editar. Usa la versión de Node.js indicada en `docs-frontend/.nvmrc`.
-
-```sh
-git clone --branch docs-v2 https://github.com/filobot/docs.git
-cd docs
-git switch -c docs/check-report-access
-cd ..
-git clone https://github.com/filobot/docs-frontend.git
-cd docs-frontend
-npm ci
-npm run dev
-```
-
-Si ya tienes ambos repositorios, trabaja en tus copias. Abre la dirección local que muestra Vite, selecciona tu rama de contenido en el menú de versiones y entra en el artículo. Comprueba el icono, los enlaces de sección y los nombres de las carpetas. Guarda otra edición para verla en el lector. [Instrucciones del frontend](https://github.com/filobot/docs-frontend#run-locally)
+GitHub ejecuta **Check documentation** en la pull request.
 
 ## Envía el cambio y revisa la traducción {#submit}
 

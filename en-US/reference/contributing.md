@@ -63,24 +63,9 @@ You can also propose changes to the site’s branding, link destinations, starti
 
 ## Preview your change {#preview}
 
-To edit the guide you are reading, select **Edit on GitHub** in the article header. The editor opens the Markdown file in the selected branch. For a change to the English original, choose English in the reader first. You can also sign in to GitHub, open `en-US/` on your target branch and select the pencil on a guide or **Add file → Create new file** in the appropriate folder. Select **Preview** to check your headings, links and code blocks. Use **Commit changes** to save to a new branch. If you have no write access, GitHub offers a fork so you can propose the edit in a pull request. [Open the English guides on GitHub](https://github.com/filobot/docs/tree/docs-v2/en-US)
+To edit the guide you are reading, select **Edit on GitHub** in the article header. The editor opens the English original on the branch you are reading, even when you are viewing a translation. Use Weblate to update a translation. You can also sign in to GitHub, open `en-US/` on your target branch and select the pencil on a guide or **Add file → Create new file** in the appropriate folder. Select **Preview** to check your headings, links and code blocks. Use **Commit changes** to save to a new branch. If you have no write access, GitHub offers a fork so you can propose the edit in a pull request. [Open the English guides on GitHub](https://github.com/filobot/docs/tree/docs-v2/en-US)
 
-GitHub runs **Check documentation** on the pull request. To check before submitting, run `python3 -I scripts/check_content.py` from the public content checkout with Python 3.9 or later. On Windows, use `py -3 -I scripts/check_content.py`. The check identifies the file that needs attention and requires no frontend access.
-
-If you have read access to the private frontend repository, you can also preview the article in the full Filo reader. Clone the two repositories side by side and create a content branch before editing. Use the Node.js version specified in `docs-frontend/.nvmrc`.
-
-```sh
-git clone --branch docs-v2 https://github.com/filobot/docs.git
-cd docs
-git switch -c docs/check-report-access
-cd ..
-git clone https://github.com/filobot/docs-frontend.git
-cd docs-frontend
-npm ci
-npm run dev
-```
-
-If you already have both checkouts, use your existing copies. Open the local URL printed by Vite, select your content branch in the version menu, and open the article. Check the icon, section links and folder names. Save another edit to see it in the reader. [Frontend setup](https://github.com/filobot/docs-frontend#run-locally)
+GitHub runs **Check documentation** on the pull request. Open the **Checks** tab to see the result and the file that needs attention.
 
 ## Submit and translate {#submit}
 
