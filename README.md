@@ -57,7 +57,7 @@ To change the publisher name, account, artwork or accent used when sharing a lin
 
 Use the **Preview** tab in GitHub’s Markdown editor to check the text, code blocks and headings.
 
-Open the **Checks** tab on your pull request to see the results of **Check documentation**. It checks article titles and summaries, local links, section IDs, folder settings and referenced images. If a check fails, open its log to find the file and line to edit.
+Open the **Checks** tab on your pull request to see the results of **Check documentation**. It checks article titles and summaries, local links, section IDs, Discord message examples, folder settings and referenced images. If a check fails, open its log to find the file and line to edit.
 
 ## Publish content changes
 

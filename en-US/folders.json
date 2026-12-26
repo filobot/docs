@@ -7,6 +7,14 @@
     "line": "#badfe4",
     "order": 10
   },
+  "community": {
+    "label": "Community",
+    "icon": "party-popper",
+    "tone": "#2f7d4f",
+    "tint": "#e5f5ea",
+    "line": "#bfe0cb",
+    "order": 15
+  },
   "moderation": {
     "label": "Moderation",
     "icon": "shield-check",
@@ -14,6 +22,11 @@
     "tint": "#f2eaf8",
     "line": "#ddcde9",
     "order": 20
+  },
+  "moderation/filters": {
+    "label": "Filters",
+    "icon": "funnel",
+    "order": 10
   },
   "reference": {
     "label": "Reference",

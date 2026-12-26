@@ -21,13 +21,15 @@
   "languages": "Select language",
   "groups": {
     "essentials": "Essentials",
+    "community": "Community",
     "moderation": "Moderation",
     "reference": "Reference"
   },
   "summaries": {
     "essentials": "Invite Filo and set up your first server.",
-    "moderation": "Configure safeguards and manage reports.",
-    "reference": "Look up commands and server settings."
+    "community": "Welcome, inform, and count your members.",
+    "moderation": "Filter messages, sanction members, and review reports.",
+    "reference": "Look up commands, permissions, and solutions."
   },
   "all": "All articles",
   "recentArticles": "Recently updated",

@@ -47,6 +47,63 @@ A line starting with `>` creates an informational note. To choose another type, 
 > [!TIP]
 > Open the [Filo website](https://filo.gg/) from the preview to check an external link.
 
+## Show a Discord message {#discord-messages}
+
+Write a `discord-message` block to show what a member sees in Discord. The reader draws it with Filo's avatar and colors. Call the person who uses Filo `User`: the reader translates that name into each language. Everyone gets one of Discord's default avatars. A single message needs only its own properties:
+
+````markdown
+```discord-message
+by: User
+command: /anti-spam enable
+embed:
+  color: main
+  text: ✅ The **anti spam** module has been successfully enabled.
+```
+````
+
+For a conversation, name the channel and list its messages:
+
+````markdown
+```discord-message
+channel: general
+messages:
+  - author: Zed
+    text: Hi <@User>! Where can I read the rules?
+  - author: User
+    text: They are in <#rules>.
+```
+````
+
+This is how the second example looks:
+
+```discord-message
+channel: general
+messages:
+  - author: Zed
+    text: Hi <@User>! Where can I read the rules?
+  - author: User
+    text: They are in <#rules>.
+```
+
+| Property | What it adds |
+| --- | --- |
+| `author` | The name of a person. Leave it out when Filo speaks. |
+| `by` and `command` | Who used a command, above Filo's answer. Write both. |
+| `text` | The message. Start with `text: \|` to write several lines. |
+| `embed` | A card with `title`, `text`, `fields`, `footer`, and `color`. In a report or a log, write `server` and `date` instead of `footer` to add the server's icon. |
+| `buttons` | A list of `label` and `style`: `primary`, `secondary`, `success`, `danger`, or `link`. |
+| `menu` | The text of a closed selection menu. |
+
+- Each entry in `fields` has a `name` and a `value`. Add `inline: true` to place several side by side.
+- The colors are `main`, `info`, `warning`, `error`, `yellow`, `green`, `warn`, `kick`, `ban`, `mute`, and `timeout`.
+- Mention people, roles, and channels by name with `<@User>`, `<@&Moderators>`, and `<#general>`. When Filo links a name, write `[Zed](#)` or `[#general](#)`.
+- Put quotes around a value that starts with a symbol or contains `: ` or ` #`, such as `value: "#12"`.
+
+> [!IMPORTANT]
+> Copy the text that Filo really sends. Use invented names, and never a real person's name, ID, or message.
+
+When translating, keep the property names, colors, and styles in English.
+
 ## Customize folders and navigation {#folders}
 
 When adding a folder, edit `en-US/folders.json`. Use the full directory path as its key, without a leading or trailing slash. For example, `"moderation/modules": { "label": "Modules", "icon": "layers", "order": 10 }` labels and styles a nested folder. Use `tone`, `tint` and `line` for hex accent, background and border colors. A nonnegative `order` sorts lower numbers first among siblings. A string such as `"Modules"` remains valid for a label alone. [English folder settings](https://github.com/filobot/docs/blob/docs-v2/en-US/folders.json)

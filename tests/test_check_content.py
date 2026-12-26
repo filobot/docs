@@ -84,6 +84,30 @@ class EditorialChecks(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(error, result.stderr)
 
+    def test_discord_messages(self):
+        file = "en-US/introduction.md"
+        page = "# One\n\nSummary.\n\n```discord-message\n{}\n```\n"
+        for block in [
+            "by: User\ncommand: /ban\nembed:\n  color: ban\n  text: |\n    First line\n\n    Reason: spam\n  footer: Case 12",
+            "embed:\n  color: yellow\n  text: \"**[Zed](#)** (12)\"\n  server: Night Owls\n  date: Today at 10:24\nbuttons:\n  - label: Contact us\n    style: link",
+            "channel: general\nmessages:\n  - author: Zed\n    text: Hi\n  - buttons:\n      - label: Approve\n        style: success",
+        ]:
+            self.put(file, page.format(block))
+            result = self.run_check()
+            self.assertEqual(result.returncode, 0, result.stderr)
+        for block, error in [
+            ("", "empty discord-message"),
+            ("autor: Zed\ntext: Hi", "unknown property 'autor'"),
+            ("embed:\n  color: pink", "unknown color 'pink'"),
+            ("buttons:\n  - label: Go\n    style: big", "unknown style 'big'"),
+            ("embed:\n\ttext: Hi", "indent with spaces"),
+        ]:
+            with self.subTest(error=error):
+                self.put(file, page.format(block))
+                result = self.run_check()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(error, result.stderr)
+
     def test_invalid_configuration(self):
         for name, value, error in [
             ("en-US/folders.json", {"folder": {"order": -1}}, "nonnegative integer"),
