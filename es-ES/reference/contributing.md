@@ -43,6 +43,63 @@ Una línea que empieza por `>` crea una nota informativa. Para cambiar el tipo, 
 > [!TIP]
 > Abre la [web de Filo](https://filo.gg/) desde la vista previa para comprobar un enlace externo.
 
+## Muestra un mensaje de Discord {#discord-messages}
+
+Escribe un bloque `discord-message` para enseñar lo que ve un miembro en Discord. El lector lo dibuja con el avatar y los colores de Filo. Llama `User` a la persona que usa Filo: el lector traduce ese nombre a cada idioma. Todos reciben uno de los avatares predeterminados de Discord. Un mensaje suelto solo necesita sus propiedades:
+
+````markdown
+```discord-message
+by: User
+command: /anti-spam enable
+embed:
+  color: main
+  text: ✅ El módulo **anti spam** se ha activado correctamente.
+```
+````
+
+Para una conversación, indica el canal y enumera sus mensajes:
+
+````markdown
+```discord-message
+channel: general
+messages:
+  - author: Zed
+    text: ¡Hola, <@User>! ¿Dónde puedo leer las reglas?
+  - author: User
+    text: Están en <#reglas>.
+```
+````
+
+Así se ve el segundo ejemplo:
+
+```discord-message
+channel: general
+messages:
+  - author: Zed
+    text: ¡Hola, <@User>! ¿Dónde puedo leer las reglas?
+  - author: User
+    text: Están en <#reglas>.
+```
+
+| Propiedad | Qué añade |
+| --- | --- |
+| `author` | El nombre de una persona. No la escribas cuando habla Filo. |
+| `by` y `command` | Quién ha usado un comando, encima de la respuesta de Filo. Escribe las dos. |
+| `text` | El mensaje. Empieza con `text: \|` para escribir varias líneas. |
+| `embed` | Una tarjeta con `title`, `text`, `fields`, `footer` y `color`. En un reporte o un registro, escribe `server` y `date` en lugar de `footer` para añadir el icono del servidor. |
+| `buttons` | Una lista de `label` y `style`: `primary`, `secondary`, `success`, `danger` o `link`. |
+| `menu` | El texto de un menú de selección cerrado. |
+
+- Cada entrada de `fields` tiene un `name` y un `value`. Añade `inline: true` para colocar varias en la misma fila.
+- Los colores son `main`, `info`, `warning`, `error`, `yellow`, `green`, `warn`, `kick`, `ban`, `mute` y `timeout`.
+- Menciona a personas, roles y canales por su nombre con `<@User>`, `<@&Moderación>` y `<#general>`. Cuando Filo enlaza un nombre, escribe `[Zed](#)` o `[#general](#)`.
+- Pon entre comillas un valor que empiece por un símbolo o contenga `: ` o ` #`, como `value: "#12"`.
+
+> [!IMPORTANT]
+> Copia el texto que Filo envía de verdad. Usa nombres inventados y nunca el nombre, la ID o un mensaje de una persona real.
+
+Al traducir, conserva en inglés los nombres de las propiedades, los colores y los estilos.
+
 ## Personaliza las carpetas y la navegación {#folders}
 
 Cuando añadas una carpeta, edita `en-US/folders.json`. Usa su ruta completa como clave, sin barras al principio ni al final. Por ejemplo, `"moderation/modules": { "label": "Modules", "icon": "layers", "order": 10 }` configura el nombre y el aspecto de una subcarpeta. Puedes indicar los colores de acento, fondo y borde en hexadecimal mediante `tone`, `tint` y `line`. El campo `order` admite enteros a partir de cero. Las carpetas hermanas con un número menor aparecen primero. Una cadena como `"Modules"` sigue siendo válida cuando solo se necesita una etiqueta. [Configuración de carpetas en inglés](https://github.com/filobot/docs/blob/docs-v2/en-US/folders.json)
@@ -59,9 +116,9 @@ También puedes proponer cambios en la identidad visual, el destino de los enlac
 
 ## Previsualiza el cambio {#preview}
 
-Para editar la guía que estás leyendo, pulsa **Editar en GitHub** en la cabecera del artículo. Se abrirá el Markdown en la rama seleccionada. También puedes iniciar sesión en GitHub, abrir `en-US/` en la rama que quieras editar y pulsar el lápiz de una guía o **Add file → Create new file** en la carpeta correspondiente. Revisa los títulos, enlaces y bloques de código en la pestaña **Preview**. Pulsa **Commit changes** para guardar en una rama nueva. Si careces de permisos de escritura, GitHub te ofrece crear un fork para proponer el cambio en una pull request. [Abrir las guías en GitHub](https://github.com/filobot/docs/tree/docs-v2/en-US)
+Para editar la guía que estás leyendo, pulsa **Editar en GitHub** en la cabecera del artículo. El editor abre el original en inglés de la rama que estás leyendo, aunque veas una traducción. Para actualizar una traducción, usa Weblate. También puedes iniciar sesión en GitHub, abrir `en-US/` en la rama que quieras editar y pulsar el lápiz de una guía o **Add file → Create new file** en la carpeta correspondiente. Revisa los títulos, enlaces y bloques de código en la pestaña **Preview**. Pulsa **Commit changes** para guardar en una rama nueva. Si careces de permisos de escritura, GitHub te ofrece crear un fork para proponer el cambio en una pull request. [Abrir las guías en GitHub](https://github.com/filobot/docs/tree/docs-v2/en-US)
 
-GitHub ejecuta **Check documentation** en la pull request.
+GitHub ejecuta **Check documentation** en la pull request. Abre la pestaña **Checks** para ver el resultado y el archivo que hay que corregir.
 
 ## Envía el cambio y revisa la traducción {#submit}
 

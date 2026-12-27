@@ -2,8 +2,14 @@
   "essentials": {
     "label": "Primeros pasos"
   },
+  "community": {
+    "label": "Comunidad"
+  },
   "moderation": {
     "label": "Moderación"
+  },
+  "moderation/filters": {
+    "label": "Filtros"
   },
   "reference": {
     "label": "Referencia"

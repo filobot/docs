@@ -1,4 +1,19 @@
 {
+  "essentials": {
+    "label": "入門"
+  },
+  "community": {
+    "label": "社群"
+  },
+  "moderation": {
+    "label": "管理"
+  },
+  "moderation/filters": {
+    "label": "過濾器"
+  },
+  "reference": {
+    "label": "參考資料"
+  },
   "legacy": {
     "label": "舊版文件"
   },

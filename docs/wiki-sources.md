@@ -35,3 +35,5 @@ On December 25, 2026, the Discord instructions were checked against the command 
 | `reference/access-denied` | [Cloudflare](../en-US/legacy/topics/cloudflare.md) | Adapted from the wiki. The limits belong to the website and API and cannot be checked in the bot. The appeal link now opens filo.gg/appeal. |
 
 Messages shown in `discord-message` blocks use Filo's published English texts, with invented names in place of the variables. [English texts](https://github.com/filobot/translate/tree/filo/stable/en-US)
+
+The Spanish guides quote Filo's Spanish texts. The Traditional Chinese guides keep the English ones, because Filo has no texts in that language yet.

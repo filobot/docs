@@ -21,13 +21,15 @@
   "languages": "Selecciona el idioma",
   "groups": {
     "essentials": "Primeros pasos",
+    "community": "Comunidad",
     "moderation": "Moderación",
     "reference": "Referencia"
   },
   "summaries": {
     "essentials": "Invita a Filo y configura tu primer servidor.",
-    "moderation": "Configura las protecciones y gestiona reportes.",
-    "reference": "Consulta los comandos y los ajustes del servidor."
+    "community": "Da la bienvenida, informa y cuenta a tus miembros.",
+    "moderation": "Filtra mensajes, sanciona a miembros y revisa reportes.",
+    "reference": "Consulta comandos, permisos y soluciones."
   },
   "all": "Todos los artículos",
   "recentArticles": "Actualizados recientemente",
@@ -39,6 +41,14 @@
   "quoteTip": "Consejo",
   "quoteImportant": "Importante",
   "editOnGitHub": "Editar en GitHub",
+  "installApp": "Instalar Filo Docs",
+  "installSafari": "En Safari, abre Compartir y elige «Añadir a la pantalla de inicio». Si ves «Abrir como app web», activa esa opción y pulsa «Añadir».",
+  "platformVersion": "Versión del lector",
+  "updateTitle": "Actualización disponible",
+  "updateMessage": "Hay una nueva versión de Filo Docs. Puedes actualizar y seguir leyendo esta página.",
+  "updateNow": "Actualizar",
+  "updateLater": "Más tarde",
+  "updateFailed": "No se ha podido cargar la actualización. Comprueba tu conexión y vuelve a intentarlo.",
   "articles": "artículos",
   "singleArticle": "artículo",
   "articleList": "Artículos",
