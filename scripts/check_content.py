@@ -17,6 +17,12 @@ EXPLICIT_ANCHOR = re.compile(r"\s+\{#([a-z0-9][a-z0-9-]*)\}\s*$")
 INLINE_LINK = re.compile(r"""(?<!!)\[[^\]\n]*\]\(\s*(?:<([^>\n]+)>|([^\s()]+))(?:\s+["'][^"']*["'])?\s*\)""")
 IMAGE = re.compile(r"""!\[[^\]\n]*\]\(\s*(?:<([^>\n]+)>|([^\s()]+))(?:\s+["'][^"']*["'])?\s*\)""")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+CHAT_FENCE = re.compile(r"^ {0,3}(?:`{3,}|~{3,})\s*discord-message\s*$")
+CHAT_LINE = re.compile(r"^( *)((?:- +)*)([^\s:#\"'][^:]*):(?:\s+(.*?))?\s*$")
+CHAT_KEYS = {"channel", "messages", "author", "by", "command", "text", "embed", "color", "title", "fields", "name", "value",
+             "inline", "footer", "server", "date", "buttons", "label", "style", "menu"}
+CHAT_VALUES = {"color": {"main", "info", "warning", "error", "yellow", "green", "warn", "kick", "ban", "mute", "timeout"},
+               "style": {"primary", "secondary", "success", "danger", "link"}, "inline": {"true", "false"}}
 THEME_KEYS = {"ink", "text", "muted", "faint", "line", "rail", "blue", "pale", "white"}
 
 
@@ -163,6 +169,27 @@ def heading_id(text):
     return re.sub("-+", "-", text).strip("-")
 
 
+def discord_message(lines):
+    """Catch misspelled properties early. The reader parses the YAML in full when it builds the site."""
+    require(any(line.strip() for line in lines), "empty discord-message block")
+    literal = None  # Column of a property whose text continues on the lines below it.
+    for line in lines:
+        if not line.strip():
+            continue
+        require("\t" not in line, "discord-message: indent with spaces")
+        if literal is not None and len(line) - len(line.lstrip()) > literal:
+            continue
+        literal = None
+        entry = CHAT_LINE.match(line)
+        if not entry:
+            continue
+        key, value = entry[3], (entry[4] or "").strip("\"'")
+        require(key in CHAT_KEYS, f"discord-message: unknown property {key!r}")
+        require(key not in CHAT_VALUES or value in CHAT_VALUES[key], f"discord-message: unknown {key} {value!r}")
+        if key not in {"messages", "embed", "fields", "buttons"}:
+            literal = len(entry[1]) + len(entry[2])
+
+
 def article(root, path, source):
     raw = inside(root, path).read_text(encoding="utf-8-sig")
     if not raw.strip() and not source:
@@ -184,15 +211,19 @@ def article(root, path, source):
     require(summary and not re.match(r"^ {0,3}(?:#{1,6}\s|[>|]|[-*+]\s|\d+\.\s|`{3,}|~{3,})", summary), "add a summary paragraph below the title")
 
     anchors, links = set(), []
-    fence = None
+    fence, chat = None, None
     for i, line in enumerate(lines[start:], start):
         marker = FENCE.match(line)
         if fence:
             if marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence) and not line[marker.end():].strip():
-                fence = None
+                if chat is not None:
+                    discord_message(chat)
+                fence, chat = None, None
+            elif chat is not None:
+                chat.append(line)
             continue
         if marker:
-            fence = marker[1]
+            fence, chat = marker[1], [] if CHAT_FENCE.match(line) else None
             continue
         if line.startswith(("    ", "\t")):
             continue
